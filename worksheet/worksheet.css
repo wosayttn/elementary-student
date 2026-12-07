@@ -11,6 +11,12 @@ h1 { margin: 0; font-size: 15pt; }
 .number { display: grid; place-items: center; border-bottom: 1px solid; font-size: 10pt; font-variant-numeric: tabular-nums; }
 .picture { display: grid; place-items: center; border-bottom: 1px solid; }
 .picture svg { width: 100%; height: 14mm; }
+button.picture { position: relative; min-width: 0; padding: 0; border: 0; border-bottom: 1px solid; color: inherit; background: transparent; cursor: pointer; }
+.picture .picture-speaker { position: absolute; right: 4px; bottom: 3px; width: 16px; height: 16px; color: #214b43; }
+@media screen {
+  button.picture:hover, button.picture[aria-pressed="true"] { background: #e5f1ed; }
+  button.picture:focus-visible, button.picture[aria-pressed="true"] { outline: 2px solid #214b43; outline-offset: -2px; }
+}
 .phonetics { display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; gap: 1mm; padding: 1mm; }
 .syllable { display: grid; grid-template-columns: 1.22em .75em; align-items: center; justify-items: center; font-family: "Microsoft JhengHei", "Noto Sans CJK TC", sans-serif; font-size: 20pt; font-weight: 700; line-height: .96; }
 .symbols { display: flex; flex-direction: column; align-items: center; }
@@ -23,22 +29,35 @@ h1 { margin: 0; font-size: 15pt; }
 .blank { display: inline-block; width: var(--symbol-box); height: var(--symbol-box); border: 1.4px solid black; }
 .tone.blank { position: absolute; inset: 0; margin: auto; width: var(--tone-box); height: var(--tone-box); font-size: inherit; transform: none; }
 footer { margin-top: 3mm; text-align: center; font-size: 10pt; }
-.poem { padding: 12mm 13mm 9mm; }
+.poem { padding: 8mm 13mm 5mm; }
 .student, .poem-heading, .signature { display: flex; flex-wrap: wrap; align-items: baseline; }
 .student { justify-content: flex-end; gap: 2mm 4mm; font-size: 12pt; }
 .line.short { width: 12mm; }
-.poem-heading { gap: 2mm 9mm; margin: 8mm 0 6mm; }
+.poem-heading { gap: 2mm 9mm; margin: 3mm 0 2mm; }
 .poem-heading h1 { font-size: 25pt; font-weight: normal; }
 .poem-heading p { font-size: 13pt; margin: 0; }
 .poem-heading p > span:last-child { margin-left: 2mm; }
+.poem-title { display: flex; align-items: center; gap: .5rem; max-width: 100%; }
+.poem-audio { display: grid; place-items: center; flex: none; width: 44px; height: 44px; padding: 0; border: 1px solid #b5c3c0; border-radius: 8px; color: #214b43; background: white; cursor: pointer; }
+.poem-audio:hover, .poem-audio[aria-pressed="true"] { background: #e5f1ed; }
+.poem-audio:focus-visible { outline: 2px solid #214b43; outline-offset: 2px; }
+.poem-audio svg { width: 22px; height: 22px; }
+.poem-audio-stop, .poem-audio[aria-pressed="true"] .poem-audio-speaker { display: none; }
+.poem-audio[aria-pressed="true"] .poem-audio-stop { display: inline; }
+.poem-audio-status, .exercise-audio-status { position: fixed; z-index: 1; inset: auto 1rem 1rem; max-width: 32rem; margin: 0 auto; }
+.poem-audio-status:not(:empty), .exercise-audio-status:not(:empty) { padding: .75rem 1rem; border: 1px solid #b5c3c0; border-radius: 8px; background: white; }
 .poem .annotated { display: inline-flex; gap: .06em; align-items: center; }
 .han { font-family: "DFKai-SB", "Noto Serif CJK TC", "Microsoft JhengHei", serif; }
 .poem .syllable { font-size: .35em; text-align: center; }
 .student .syllable, .poem-heading p .syllable, .signature .syllable { font-size: .48em; }
-.verses p { margin: 0 0 2mm; font-size: 29pt; line-height: 1.22; white-space: nowrap; }
-.poem-art { display: flex; justify-content: center; align-items: stretch; flex: 1; min-height: 0; margin: 4mm 0; color: #35504b; }
+.verses p { margin: 0 0 1mm; font-size: 29pt; line-height: 1.15; white-space: nowrap; }
+.poem-meaning { margin: 3mm 0 0; font-size: 16pt; line-height: 1.6; }
+.poem-meaning strong { white-space: nowrap; }
+.poem-meaning .syllable { font-size: .45em; }
+.poem-art { display: flex; justify-content: center; align-items: stretch; flex: 1; min-height: 0; margin: 1mm 0 0; color: black; }
 .poem-art svg { width: 100%; }
-.signature { text-align: left; justify-content: space-between; gap: 1mm 3mm; margin-bottom: 4mm; font-size: 11pt; }
+.poem footer { margin-top: 1mm; }
+.signature { text-align: left; justify-content: space-between; gap: 1mm 3mm; margin-bottom: 2mm; font-size: 11pt; }
 .signature > span { white-space: nowrap; }
 .poem footer > b { font-size: 11pt; }
 @media screen and (max-width: 800px) {
@@ -49,7 +68,7 @@ footer { margin-top: 3mm; text-align: center; font-size: 10pt; }
   header { flex-wrap: wrap; }
   .poem { padding: 18px 12px; }
   .poem-heading { margin: 5mm 0; }
-  .poem-art { min-height: 68mm; }
+  .poem-art { min-height: 68mm; margin: 9mm 0 4mm; }
 }
 @media screen and (max-width: 520px) {
   .poem-heading h1 { font-size: 16pt; }
@@ -62,7 +81,8 @@ footer { margin-top: 3mm; text-align: center; font-size: 10pt; }
 }
 @media print {
   body { background: white; }
-  .poem-art { color: black; }
+  .poem-title { display: contents; }
+  .poem-audio, .poem-audio-status, .exercise-audio-status, .picture-speaker { display: none; }
   .sheet { margin: 0; break-after: page; break-inside: avoid; }
   .sheet:last-child { break-after: auto; }
 }

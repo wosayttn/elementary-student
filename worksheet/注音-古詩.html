@@ -5,6 +5,7 @@
 <title>古詩注音｜朗讀與背誦</title>
 <link rel="stylesheet" href="worksheet.css">
 <main id="pages"></main>
+<p class="poem-audio-status" role="status"></p>
 <noscript>請啟用 JavaScript，以排版及列印。</noscript>
 <script src="worksheet.js"></script>
 <script src="illustrations.js"></script>
@@ -13,67 +14,67 @@ const poems = [
   [2, '尋隱者不遇|ㄒㄩㄣˊ ㄧㄣˇ ㄓㄜˇ ㄅㄨˊ ㄩˋ', '賈島|ㄐㄧㄚˇ ㄉㄠˇ', 'hermit', [
     '松下問童子，|ㄙㄨㄥ ㄒㄧㄚˋ ㄨㄣˋ ㄊㄨㄥˊ ㄗˇ', '言師採藥去。|ㄧㄢˊ ㄕ ㄘㄞˇ ㄧㄠˋ ㄑㄩˋ',
     '只在此山中，|ㄓˇ ㄗㄞˋ ㄘˇ ㄕㄢ ㄓㄨㄥ', '雲深不知處。|ㄩㄣˊ ㄕㄣ ㄅㄨˋ ㄓ ㄔㄨˋ'
-  ]],
+  ], '我在松樹下問小孩，才知道他的老師上山採藥了。老師就在這座山裡，可是雲霧太濃，不知道他在哪裡。|ㄨㄛˇ ㄗㄞˋ ㄙㄨㄥ ㄕㄨˋ ㄒㄧㄚˋ ㄨㄣˋ ㄒㄧㄠˇ ㄏㄞˊ ㄘㄞˊ ㄓ ㄉㄠˋ ㄊㄚ ㄉㄜ˙ ㄌㄠˇ ㄕ ㄕㄤˋ ㄕㄢ ㄘㄞˇ ㄧㄠˋ ㄌㄜ˙ ㄌㄠˇ ㄕ ㄐㄧㄡˋ ㄗㄞˋ ㄓㄜˋ ㄗㄨㄛˋ ㄕㄢ ㄌㄧˇ ㄎㄜˇ ㄕˋ ㄩㄣˊ ㄨˋ ㄊㄞˋ ㄋㄨㄥˊ ㄅㄨˋ ㄓ ㄉㄠˋ ㄊㄚ ㄗㄞˋ ㄋㄚˇ ㄌㄧˇ'],
   [3, '答人|ㄉㄚˊ ㄖㄣˊ', '太上隱者|ㄊㄞˋ ㄕㄤˋ ㄧㄣˇ ㄓㄜˇ', 'rest', [
     '偶來松樹下，|ㄡˇ ㄌㄞˊ ㄙㄨㄥ ㄕㄨˋ ㄒㄧㄚˋ', '高枕石頭眠。|ㄍㄠ ㄓㄣˇ ㄕˊ ㄊㄡ˙ ㄇㄧㄢˊ',
     '山中無曆日，|ㄕㄢ ㄓㄨㄥ ㄨˊ ㄌㄧˋ ㄖˋ', '寒盡不知年。|ㄏㄢˊ ㄐㄧㄣˋ ㄅㄨˋ ㄓ ㄋㄧㄢˊ'
-  ]],
+  ], '我走到松樹下，把石頭當枕頭睡覺。山裡沒有日曆，冬天過了，也不知道是哪一年。|ㄨㄛˇ ㄗㄡˇ ㄉㄠˋ ㄙㄨㄥ ㄕㄨˋ ㄒㄧㄚˋ ㄅㄚˇ ㄕˊ ㄊㄡ˙ ㄉㄤ ㄓㄣˇ ㄊㄡ˙ ㄕㄨㄟˋ ㄐㄧㄠˋ ㄕㄢ ㄌㄧˇ ㄇㄟˊ ㄧㄡˇ ㄖˋ ㄌㄧˋ ㄉㄨㄥ ㄊㄧㄢ ㄍㄨㄛˋ ㄌㄜ˙ ㄧㄝˇ ㄅㄨˋ ㄓ ㄉㄠˋ ㄕˋ ㄋㄚˇ ㄧˋ ㄋㄧㄢˊ'],
   [4, '秋夜寄邱員外|ㄑㄧㄡ ㄧㄝˋ ㄐㄧˋ ㄑㄧㄡ ㄩㄢˊ ㄨㄞˋ', '韋應物|ㄨㄟˊ ㄧㄥˋ ㄨˋ', 'autumn', [
     '懷君屬秋夜，|ㄏㄨㄞˊ ㄐㄩㄣ ㄓㄨˇ ㄑㄧㄡ ㄧㄝˋ', '散步詠涼天。|ㄙㄢˋ ㄅㄨˋ ㄩㄥˇ ㄌㄧㄤˊ ㄊㄧㄢ',
     '空山松子落，|ㄎㄨㄥ ㄕㄢ ㄙㄨㄥ ㄗˇ ㄌㄨㄛˋ', '幽人應未眠。|ㄧㄡ ㄖㄣˊ ㄧㄥ ㄨㄟˋ ㄇㄧㄢˊ'
-  ]],
+  ], '秋天的夜裡，我一邊散步，一邊想念朋友。安靜的山裡，松子掉了下來，朋友大概也還沒睡吧。|ㄑㄧㄡ ㄊㄧㄢ ㄉㄜ˙ ㄧㄝˋ ㄌㄧˇ ㄨㄛˇ ㄧˋ ㄅㄧㄢ ㄙㄢˋ ㄅㄨˋ ㄧˋ ㄅㄧㄢ ㄒㄧㄤˇ ㄋㄧㄢˋ ㄆㄥˊ ㄧㄡˇ ㄢ ㄐㄧㄥˋ ㄉㄜ˙ ㄕㄢ ㄌㄧˇ ㄙㄨㄥ ㄗˇ ㄉㄧㄠˋ ㄌㄜ˙ ㄒㄧㄚˋ ㄌㄞˊ ㄆㄥˊ ㄧㄡˇ ㄉㄚˋ ㄍㄞˋ ㄧㄝˇ ㄏㄞˊ ㄇㄟˊ ㄕㄨㄟˋ ㄅㄚ˙'],
   [5, '終南望餘雪|ㄓㄨㄥ ㄋㄢˊ ㄨㄤˋ ㄩˊ ㄒㄩㄝˇ', '祖詠|ㄗㄨˇ ㄩㄥˇ', 'snowpeaks', [
     '終南陰嶺秀，|ㄓㄨㄥ ㄋㄢˊ ㄧㄣ ㄌㄧㄥˇ ㄒㄧㄡˋ', '積雪浮雲端。|ㄐㄧ ㄒㄩㄝˇ ㄈㄨˊ ㄩㄣˊ ㄉㄨㄢ',
     '林表明霽色，|ㄌㄧㄣˊ ㄅㄧㄠˇ ㄇㄧㄥˊ ㄐㄧˋ ㄙㄜˋ', '城中增暮寒。|ㄔㄥˊ ㄓㄨㄥ ㄗㄥ ㄇㄨˋ ㄏㄢˊ'
-  ]],
+  ], '終南山背向陽光的一面很美，山頂的積雪好像浮在雲上。雪停了，陽光照亮樹梢，城裡到了傍晚更冷了。|ㄓㄨㄥ ㄋㄢˊ ㄕㄢ ㄅㄟˋ ㄒㄧㄤˋ ㄧㄤˊ ㄍㄨㄤ ㄉㄜ˙ ㄧˊ ㄇㄧㄢˋ ㄏㄣˇ ㄇㄟˇ ㄕㄢ ㄉㄧㄥˇ ㄉㄜ˙ ㄐㄧ ㄒㄩㄝˇ ㄏㄠˇ ㄒㄧㄤˋ ㄈㄨˊ ㄗㄞˋ ㄩㄣˊ ㄕㄤˋ ㄒㄩㄝˇ ㄊㄧㄥˊ ㄌㄜ˙ ㄧㄤˊ ㄍㄨㄤ ㄓㄠˋ ㄌㄧㄤˋ ㄕㄨˋ ㄕㄠ ㄔㄥˊ ㄌㄧˇ ㄉㄠˋ ㄌㄜ˙ ㄅㄤ ㄨㄢˇ ㄍㄥˋ ㄌㄥˇ ㄌㄜ˙'],
   [6, '江雪|ㄐㄧㄤ ㄒㄩㄝˇ', '柳宗元|ㄌㄧㄡˇ ㄗㄨㄥ ㄩㄢˊ', 'fisher', [
     '千山鳥飛絕，|ㄑㄧㄢ ㄕㄢ ㄋㄧㄠˇ ㄈㄟ ㄐㄩㄝˊ', '萬徑人蹤滅。|ㄨㄢˋ ㄐㄧㄥˋ ㄖㄣˊ ㄗㄨㄥ ㄇㄧㄝˋ',
     '孤舟簑笠翁，|ㄍㄨ ㄓㄡ ㄙㄨㄛ ㄌㄧˋ ㄨㄥ', '獨釣寒江雪。|ㄉㄨˊ ㄉㄧㄠˋ ㄏㄢˊ ㄐㄧㄤ ㄒㄩㄝˇ'
-  ]],
+  ], '山上看不到飛鳥，小路上也沒有人走過的痕跡。只有一位穿草編雨衣、戴斗笠的老人在小船上，獨自在雪中釣魚。|ㄕㄢ ㄕㄤˋ ㄎㄢˋ ㄅㄨˊ ㄉㄠˋ ㄈㄟ ㄋㄧㄠˇ ㄒㄧㄠˇ ㄌㄨˋ ㄕㄤˋ ㄧㄝˇ ㄇㄟˊ ㄧㄡˇ ㄖㄣˊ ㄗㄡˇ ㄍㄨㄛˋ ㄉㄜ˙ ㄏㄣˊ ㄐㄧ ㄓˇ ㄧㄡˇ ㄧˊ ㄨㄟˋ ㄔㄨㄢ ㄘㄠˇ ㄅㄧㄢ ㄩˇ ㄧ ㄉㄞˋ ㄉㄡˇ ㄌㄧˋ ㄉㄜ˙ ㄌㄠˇ ㄖㄣˊ ㄗㄞˋ ㄒㄧㄠˇ ㄔㄨㄢˊ ㄕㄤˋ ㄉㄨˊ ㄗˋ ㄗㄞˋ ㄒㄩㄝˇ ㄓㄨㄥ ㄉㄧㄠˋ ㄩˊ'],
   [7, '登樂遊原|ㄉㄥ ㄌㄜˋ ㄧㄡˊ ㄩㄢˊ', '李商隱|ㄌㄧˇ ㄕㄤ ㄧㄣˇ', 'sunset', [
     '向晚意不適，|ㄒㄧㄤˋ ㄨㄢˇ ㄧˋ ㄅㄨˊ ㄕˋ', '驅車登古原。|ㄑㄩ ㄔㄜ ㄉㄥ ㄍㄨˇ ㄩㄢˊ',
     '夕陽無限好，|ㄒㄧˋ ㄧㄤˊ ㄨˊ ㄒㄧㄢˋ ㄏㄠˇ', '只是近黃昏。|ㄓˇ ㄕˋ ㄐㄧㄣˋ ㄏㄨㄤˊ ㄏㄨㄣ'
-  ]],
+  ], '傍晚時，我心情不好，就坐車到高地上。落日的景色真美，可惜天快黑了。|ㄅㄤ ㄨㄢˇ ㄕˊ ㄨㄛˇ ㄒㄧㄣ ㄑㄧㄥˊ ㄅㄨˋ ㄏㄠˇ ㄐㄧㄡˋ ㄗㄨㄛˋ ㄔㄜ ㄉㄠˋ ㄍㄠ ㄉㄧˋ ㄕㄤˋ ㄌㄨㄛˋ ㄖˋ ㄉㄜ˙ ㄐㄧㄥˇ ㄙㄜˋ ㄓㄣ ㄇㄟˇ ㄎㄜˇ ㄒㄧˊ ㄊㄧㄢ ㄎㄨㄞˋ ㄏㄟ ㄌㄜ˙'],
   [8, '渡漢江|ㄉㄨˋ ㄏㄢˋ ㄐㄧㄤ', '李頻|ㄌㄧˇ ㄆㄧㄣˊ', 'crossing', [
     '嶺外音書絕，|ㄌㄧㄥˇ ㄨㄞˋ ㄧㄣ ㄕㄨ ㄐㄩㄝˊ', '經冬復歷春。|ㄐㄧㄥ ㄉㄨㄥ ㄈㄨˋ ㄌㄧˋ ㄔㄨㄣ',
     '近鄉情更怯，|ㄐㄧㄣˋ ㄒㄧㄤ ㄑㄧㄥˊ ㄍㄥˋ ㄑㄩㄝˋ', '不敢問來人。|ㄅㄨˋ ㄍㄢˇ ㄨㄣˋ ㄌㄞˊ ㄖㄣˊ'
-  ]],
+  ], '我在山的另一邊，從冬天到春天都沒收到家裡的消息。越接近家鄉，我越擔心，連遇到的人都不敢問。|ㄨㄛˇ ㄗㄞˋ ㄕㄢ ㄉㄜ˙ ㄌㄧㄥˋ ㄧˋ ㄅㄧㄢ ㄘㄨㄥˊ ㄉㄨㄥ ㄊㄧㄢ ㄉㄠˋ ㄔㄨㄣ ㄊㄧㄢ ㄉㄡ ㄇㄟˊ ㄕㄡ ㄉㄠˋ ㄐㄧㄚ ㄌㄧˇ ㄉㄜ˙ ㄒㄧㄠ ㄒㄧˊ ㄩㄝˋ ㄐㄧㄝ ㄐㄧㄣˋ ㄐㄧㄚ ㄒㄧㄤ ㄨㄛˇ ㄩㄝˋ ㄉㄢ ㄒㄧㄣ ㄌㄧㄢˊ ㄩˋ ㄉㄠˋ ㄉㄜ˙ ㄖㄣˊ ㄉㄡ ㄅㄨˋ ㄍㄢˇ ㄨㄣˋ'],
   [9, '夜宿山寺|ㄧㄝˋ ㄙㄨˋ ㄕㄢ ㄙˋ', '李白|ㄌㄧˇ ㄅㄞˊ', 'templenight', [
     '危樓高百尺，|ㄨㄟˊ ㄌㄡˊ ㄍㄠ ㄅㄞˇ ㄔˇ', '手可摘星辰。|ㄕㄡˇ ㄎㄜˇ ㄓㄞ ㄒㄧㄥ ㄔㄣˊ',
     '不敢高聲語，|ㄅㄨˋ ㄍㄢˇ ㄍㄠ ㄕㄥ ㄩˇ', '恐驚天上人。|ㄎㄨㄥˇ ㄐㄧㄥ ㄊㄧㄢ ㄕㄤˋ ㄖㄣˊ'
-  ]],
+  ], '山寺的樓好高，伸手好像就能摘到星星。我不敢大聲說話，怕吵到天上的人。|ㄕㄢ ㄙˋ ㄉㄜ˙ ㄌㄡˊ ㄏㄠˇ ㄍㄠ ㄕㄣ ㄕㄡˇ ㄏㄠˇ ㄒㄧㄤˋ ㄐㄧㄡˋ ㄋㄥˊ ㄓㄞ ㄉㄠˋ ㄒㄧㄥ ㄒㄧㄥ ㄨㄛˇ ㄅㄨˋ ㄍㄢˇ ㄉㄚˋ ㄕㄥ ㄕㄨㄛ ㄏㄨㄚˋ ㄆㄚˋ ㄔㄠˇ ㄉㄠˋ ㄊㄧㄢ ㄕㄤˋ ㄉㄜ˙ ㄖㄣˊ'],
   [10, '獨坐敬亭山|ㄉㄨˊ ㄗㄨㄛˋ ㄐㄧㄥˋ ㄊㄧㄥˊ ㄕㄢ', '李白|ㄌㄧˇ ㄅㄞˊ', 'solitude', [
     '眾鳥高飛盡，|ㄓㄨㄥˋ ㄋㄧㄠˇ ㄍㄠ ㄈㄟ ㄐㄧㄣˋ', '孤雲獨去閒。|ㄍㄨ ㄩㄣˊ ㄉㄨˊ ㄑㄩˋ ㄒㄧㄢˊ',
     '相看兩不厭，|ㄒㄧㄤ ㄎㄢˋ ㄌㄧㄤˇ ㄅㄨˊ ㄧㄢˋ', '只有敬亭山。|ㄓˇ ㄧㄡˇ ㄐㄧㄥˋ ㄊㄧㄥˊ ㄕㄢ'
-  ]],
+  ], '鳥兒都飛遠了，只有一朵雲慢慢飄走。我靜靜看著敬亭山，山好像也在看我，我們怎麼看都不膩。|ㄋㄧㄠˇ ㄦˊ ㄉㄡ ㄈㄟ ㄩㄢˇ ㄌㄜ˙ ㄓˇ ㄧㄡˇ ㄧˋ ㄉㄨㄛˇ ㄩㄣˊ ㄇㄢˋ ㄇㄢˋ ㄆㄧㄠ ㄗㄡˇ ㄨㄛˇ ㄐㄧㄥˋ ㄐㄧㄥˋ ㄎㄢˋ ㄓㄜ˙ ㄐㄧㄥˋ ㄊㄧㄥˊ ㄕㄢ ㄕㄢ ㄏㄠˇ ㄒㄧㄤˋ ㄧㄝˇ ㄗㄞˋ ㄎㄢˋ ㄨㄛˇ ㄨㄛˇ ㄇㄣ˙ ㄗㄣˇ ㄇㄜ˙ ㄎㄢˋ ㄉㄡ ㄅㄨˊ ㄋㄧˋ'],
   [11, '憫農詩|ㄇㄧㄣˇ ㄋㄨㄥˊ ㄕ', '李紳|ㄌㄧˇ ㄕㄣ', 'farmer', [
     '鋤禾日當午，|ㄔㄨˊ ㄏㄜˊ ㄖˋ ㄉㄤ ㄨˇ', '汗滴禾下土。|ㄏㄢˋ ㄉㄧ ㄏㄜˊ ㄒㄧㄚˋ ㄊㄨˇ',
     '誰知盤中飧，|ㄕㄟˊ ㄓ ㄆㄢˊ ㄓㄨㄥ ㄙㄨㄣ', '粒粒皆辛苦。|ㄌㄧˋ ㄌㄧˋ ㄐㄧㄝ ㄒㄧㄣ ㄎㄨˇ'
-  ]],
+  ], '中午太陽很大，農夫還在田裡除草，汗水滴進泥土裡。碗裡每一粒米，都是農夫辛苦種出來的。|ㄓㄨㄥ ㄨˇ ㄊㄞˋ ㄧㄤˊ ㄏㄣˇ ㄉㄚˋ ㄋㄨㄥˊ ㄈㄨ ㄏㄞˊ ㄗㄞˋ ㄊㄧㄢˊ ㄌㄧˇ ㄔㄨˊ ㄘㄠˇ ㄏㄢˋ ㄕㄨㄟˇ ㄉㄧ ㄐㄧㄣˋ ㄋㄧˊ ㄊㄨˇ ㄌㄧˇ ㄨㄢˇ ㄌㄧˇ ㄇㄟˇ ㄧˊ ㄌㄧˋ ㄇㄧˇ ㄉㄡ ㄕˋ ㄋㄨㄥˊ ㄈㄨ ㄒㄧㄣ ㄎㄨˇ ㄓㄨㄥˋ ㄔㄨ ㄌㄞˊ ㄉㄜ˙'],
   [12, '小松|ㄒㄧㄠˇ ㄙㄨㄥ', '王建|ㄨㄤˊ ㄐㄧㄢˋ', 'smallpine', [
     '小松初數尺，|ㄒㄧㄠˇ ㄙㄨㄥ ㄔㄨ ㄕㄨˋ ㄔˇ', '未有直生枝。|ㄨㄟˋ ㄧㄡˇ ㄓˊ ㄕㄥ ㄓ',
     '閒即旁邊立，|ㄒㄧㄢˊ ㄐㄧˊ ㄆㄤˊ ㄅㄧㄢ ㄌㄧˋ', '看多長卻遲。|ㄎㄢˋ ㄉㄨㄛ ㄓㄤˇ ㄑㄩㄝˋ ㄔˊ'
-  ]],
+  ], '小松樹才長到幾尺高，還沒有向上直長的枝條。我一有空就站在旁邊看，越看越覺得它長得好慢。|ㄒㄧㄠˇ ㄙㄨㄥ ㄕㄨˋ ㄘㄞˊ ㄓㄤˇ ㄉㄠˋ ㄐㄧˇ ㄔˇ ㄍㄠ ㄏㄞˊ ㄇㄟˊ ㄧㄡˇ ㄒㄧㄤˋ ㄕㄤˋ ㄓˊ ㄓㄤˇ ㄉㄜ˙ ㄓ ㄊㄧㄠˊ ㄨㄛˇ ㄧˋ ㄧㄡˇ ㄎㄨㄥˋ ㄐㄧㄡˋ ㄓㄢˋ ㄗㄞˋ ㄆㄤˊ ㄅㄧㄢ ㄎㄢˋ ㄩㄝˋ ㄎㄢˋ ㄩㄝˋ ㄐㄩㄝˊ ㄉㄜˊ ㄊㄚ ㄓㄤˇ ㄉㄜ˙ ㄏㄠˇ ㄇㄢˋ'],
   [13, '夜思|ㄧㄝˋ ㄙ', '李白|ㄌㄧˇ ㄅㄞˊ', 'moonvillage', [
     '床前明月光，|ㄔㄨㄤˊ ㄑㄧㄢˊ ㄇㄧㄥˊ ㄩㄝˋ ㄍㄨㄤ', '疑是地上霜。|ㄧˊ ㄕˋ ㄉㄧˋ ㄕㄤˋ ㄕㄨㄤ',
     '舉頭望明月，|ㄐㄩˇ ㄊㄡˊ ㄨㄤˋ ㄇㄧㄥˊ ㄩㄝˋ', '低頭思故鄉。|ㄉㄧ ㄊㄡˊ ㄙ ㄍㄨˋ ㄒㄧㄤ'
-  ]],
+  ], '月光照在床前的地上，白得像一層霜。我抬頭看月亮，又低下頭想念家鄉。|ㄩㄝˋ ㄍㄨㄤ ㄓㄠˋ ㄗㄞˋ ㄔㄨㄤˊ ㄑㄧㄢˊ ㄉㄜ˙ ㄉㄧˋ ㄕㄤˋ ㄅㄞˊ ㄉㄜ˙ ㄒㄧㄤˋ ㄧˋ ㄘㄥˊ ㄕㄨㄤ ㄨㄛˇ ㄊㄞˊ ㄊㄡˊ ㄎㄢˋ ㄩㄝˋ ㄌㄧㄤˋ ㄧㄡˋ ㄉㄧ ㄒㄧㄚˋ ㄊㄡˊ ㄒㄧㄤˇ ㄋㄧㄢˋ ㄐㄧㄚ ㄒㄧㄤ'],
   [15, '春晴|ㄔㄨㄣ ㄑㄧㄥˊ', '王駕|ㄨㄤˊ ㄐㄧㄚˋ', 'springsun', [
     '雨前初見花間蕊，|ㄩˇ ㄑㄧㄢˊ ㄔㄨ ㄐㄧㄢˋ ㄏㄨㄚ ㄐㄧㄢ ㄖㄨㄟˇ', '雨後全無葉底花。|ㄩˇ ㄏㄡˋ ㄑㄩㄢˊ ㄨˊ ㄧㄝˋ ㄉㄧˇ ㄏㄨㄚ',
     '風蝶紛紛過牆去，|ㄈㄥ ㄉㄧㄝˊ ㄈㄣ ㄈㄣ ㄍㄨㄛˋ ㄑㄧㄤˊ ㄑㄩˋ', '卻疑春色在鄰家。|ㄑㄩㄝˋ ㄧˊ ㄔㄨㄣ ㄙㄜˋ ㄗㄞˋ ㄌㄧㄣˊ ㄐㄧㄚ'
-  ]],
+  ], '下雨前才看到花心，雨後卻連葉子下的花都看不見了。蝴蝶一隻隻飛過牆，我猜鄰居家的花還開著。|ㄒㄧㄚˋ ㄩˇ ㄑㄧㄢˊ ㄘㄞˊ ㄎㄢˋ ㄉㄠˋ ㄏㄨㄚ ㄒㄧㄣ ㄩˇ ㄏㄡˋ ㄑㄩㄝˋ ㄌㄧㄢˊ ㄧㄝˋ ㄗ˙ ㄒㄧㄚˋ ㄉㄜ˙ ㄏㄨㄚ ㄉㄡ ㄎㄢˋ ㄅㄨˊ ㄐㄧㄢˋ ㄌㄜ˙ ㄏㄨˊ ㄉㄧㄝˊ ㄧˋ ㄓ ㄓ ㄈㄟ ㄍㄨㄛˋ ㄑㄧㄤˊ ㄨㄛˇ ㄘㄞ ㄌㄧㄣˊ ㄐㄩ ㄐㄧㄚ ㄉㄜ˙ ㄏㄨㄚ ㄏㄞˊ ㄎㄞ ㄓㄜ˙'],
   [16, '九月九日憶山東兄弟|ㄐㄧㄡˇ ㄩㄝˋ ㄐㄧㄡˇ ㄖˋ ㄧˋ ㄕㄢ ㄉㄨㄥ ㄒㄩㄥ ㄉㄧˋ', '王維|ㄨㄤˊ ㄨㄟˊ', 'brothers', [
     '獨在異鄉為異客，|ㄉㄨˊ ㄗㄞˋ ㄧˋ ㄒㄧㄤ ㄨㄟˊ ㄧˋ ㄎㄜˋ', '每逢佳節倍思親。|ㄇㄟˇ ㄈㄥˊ ㄐㄧㄚ ㄐㄧㄝˊ ㄅㄟˋ ㄙ ㄑㄧㄣ',
     '遙知兄弟登高處，|ㄧㄠˊ ㄓ ㄒㄩㄥ ㄉㄧˋ ㄉㄥ ㄍㄠ ㄔㄨˋ', '遍插茱萸少一人。|ㄅㄧㄢˋ ㄔㄚ ㄓㄨ ㄩˊ ㄕㄠˇ ㄧˋ ㄖㄣˊ'
-  ]],
+  ], '我一個人在外地，每到過節就特別想家。重陽節那天，我想兄弟們正上山，大家都插著茱萸枝，只有我不在。|ㄨㄛˇ ㄧˊ ㄍㄜˋ ㄖㄣˊ ㄗㄞˋ ㄨㄞˋ ㄉㄧˋ ㄇㄟˇ ㄉㄠˋ ㄍㄨㄛˋ ㄐㄧㄝˊ ㄐㄧㄡˋ ㄊㄜˋ ㄅㄧㄝˊ ㄒㄧㄤˇ ㄐㄧㄚ ㄔㄨㄥˊ ㄧㄤˊ ㄐㄧㄝˊ ㄋㄚˋ ㄊㄧㄢ ㄨㄛˇ ㄒㄧㄤˇ ㄒㄩㄥ ㄉㄧˋ ㄇㄣ˙ ㄓㄥˋ ㄕㄤˋ ㄕㄢ ㄉㄚˋ ㄐㄧㄚ ㄉㄡ ㄔㄚ ㄓㄜ˙ ㄓㄨ ㄩˊ ㄓ ㄓˇ ㄧㄡˇ ㄨㄛˇ ㄅㄨˊ ㄗㄞˋ'],
   [19, '清明|ㄑㄧㄥ ㄇㄧㄥˊ', '杜牧|ㄉㄨˋ ㄇㄨˋ', 'rainroad', [
     '清明時節雨紛紛，|ㄑㄧㄥ ㄇㄧㄥˊ ㄕˊ ㄐㄧㄝˊ ㄩˇ ㄈㄣ ㄈㄣ', '路上行人欲斷魂。|ㄌㄨˋ ㄕㄤˋ ㄒㄧㄥˊ ㄖㄣˊ ㄩˋ ㄉㄨㄢˋ ㄏㄨㄣˊ',
     '借問酒家何處有，|ㄐㄧㄝˋ ㄨㄣˋ ㄐㄧㄡˇ ㄐㄧㄚ ㄏㄜˊ ㄔㄨˋ ㄧㄡˇ', '牧童遙指杏花村。|ㄇㄨˋ ㄊㄨㄥˊ ㄧㄠˊ ㄓˇ ㄒㄧㄥˋ ㄏㄨㄚ ㄘㄨㄣ'
-  ]],
+  ], '清明節下著細雨，路上的人心裡很難過。我問哪裡有賣酒的店，放牛的小孩指著遠處的杏花村。|ㄑㄧㄥ ㄇㄧㄥˊ ㄐㄧㄝˊ ㄒㄧㄚˋ ㄓㄜ˙ ㄒㄧˋ ㄩˇ ㄌㄨˋ ㄕㄤˋ ㄉㄜ˙ ㄖㄣˊ ㄒㄧㄣ ㄌㄧˇ ㄏㄣˇ ㄋㄢˊ ㄍㄨㄛˋ ㄨㄛˇ ㄨㄣˋ ㄋㄚˇ ㄌㄧˇ ㄧㄡˇ ㄇㄞˋ ㄐㄧㄡˇ ㄉㄜ˙ ㄉㄧㄢˋ ㄈㄤˋ ㄋㄧㄡˊ ㄉㄜ˙ ㄒㄧㄠˇ ㄏㄞˊ ㄓˇ ㄓㄜ˙ ㄩㄢˇ ㄔㄨˋ ㄉㄜ˙ ㄒㄧㄥˋ ㄏㄨㄚ ㄘㄨㄣ'],
   [21, '涼州詞|ㄌㄧㄤˊ ㄓㄡ ㄘˊ', '王翰|ㄨㄤˊ ㄏㄢˋ', 'winecup', [
     '葡萄美酒夜光杯，|ㄆㄨˊ ㄊㄠˊ ㄇㄟˇ ㄐㄧㄡˇ ㄧㄝˋ ㄍㄨㄤ ㄅㄟ', '欲飲琵琶馬上催。|ㄩˋ ㄧㄣˇ ㄆㄧˊ ㄆㄚ˙ ㄇㄚˇ ㄕㄤˋ ㄘㄨㄟ',
     '醉臥沙場君莫笑，|ㄗㄨㄟˋ ㄨㄛˋ ㄕㄚ ㄔㄤˊ ㄐㄩㄣ ㄇㄛˋ ㄒㄧㄠˋ', '古來征戰幾人回？|ㄍㄨˇ ㄌㄞˊ ㄓㄥ ㄓㄢˋ ㄐㄧˇ ㄖㄣˊ ㄏㄨㄟˊ'
-  ]]
+  ], '夜光杯裡裝著葡萄酒，正想喝，馬背上就傳來急急的琵琶聲。如果我醉倒在戰場上，請別笑我。從以前到現在，有多少人能打完仗回家呢？|ㄧㄝˋ ㄍㄨㄤ ㄅㄟ ㄌㄧˇ ㄓㄨㄤ ㄓㄜ˙ ㄆㄨˊ ㄊㄠˊ ㄐㄧㄡˇ ㄓㄥˋ ㄒㄧㄤˇ ㄏㄜ ㄇㄚˇ ㄅㄟˋ ㄕㄤˋ ㄐㄧㄡˋ ㄔㄨㄢˊ ㄌㄞˊ ㄐㄧˊ ㄐㄧˊ ㄉㄜ˙ ㄆㄧˊ ㄆㄚ˙ ㄕㄥ ㄖㄨˊ ㄍㄨㄛˇ ㄨㄛˇ ㄗㄨㄟˋ ㄉㄠˇ ㄗㄞˋ ㄓㄢˋ ㄔㄤˇ ㄕㄤˋ ㄑㄧㄥˇ ㄅㄧㄝˊ ㄒㄧㄠˋ ㄨㄛˇ ㄘㄨㄥˊ ㄧˇ ㄑㄧㄢˊ ㄉㄠˋ ㄒㄧㄢˋ ㄗㄞˋ ㄧㄡˇ ㄉㄨㄛ ㄕㄠˇ ㄖㄣˊ ㄋㄥˊ ㄉㄚˇ ㄨㄢˊ ㄓㄤˋ ㄏㄨㄟˊ ㄐㄧㄚ ㄋㄜ˙']
 ];
 
 function annotated(value) {
@@ -91,20 +92,101 @@ const writeLine = (size = '') => `<span class="line ${size}"></span>`;
 const grades = `${writeLine('short')}${annotated('年|ㄋㄧㄢˊ')}${writeLine('short')}${annotated('班|ㄅㄢ')}`;
 const seat = `${annotated('座號：|ㄗㄨㄛˋ ㄏㄠˋ')}${writeLine('short')}`;
 const nameField = `${annotated('姓名：|ㄒㄧㄥˋ ㄇㄧㄥˊ')}${writeLine()}`;
+const plainText = value => value.split('|', 1)[0];
+const pages = document.querySelector('#pages');
+const audioStatus = document.querySelector('.poem-audio-status');
+const speech = typeof SpeechSynthesisUtterance === 'function' ? window.speechSynthesis : null;
+let activeReading = null;
 
-for (const [index, [page, title, author, picture, verses]] of poems.entries()) {
-  const printedPage = 15 + index;
+function setReadingButton(button, playing) {
+  button.setAttribute('aria-pressed', String(playing));
+  button.title = playing ? '停止朗讀' : '朗讀古詩與白話說明';
+}
+
+function stopReading() {
+  if (!activeReading) return;
+  setReadingButton(activeReading.button, false);
+  activeReading = null;
+  speech.cancel();
+}
+
+pages.addEventListener('click', event => {
+  const button = event.target.closest('.poem-audio');
+  if (!button) return;
+  audioStatus.textContent = '';
+  const samePoem = activeReading?.button === button;
+  stopReading();
+  if (samePoem) return;
+  if (!speech) {
+    audioStatus.textContent = '這個瀏覽器不支援語音朗讀。';
+    return;
+  }
+
+  const voices = speech.getVoices();
+  const language = voice => voice.lang.toLowerCase().replaceAll('_', '-');
+  const voice = voices.find(item => /^(?:zh|cmn)(?:-hant)?-tw(?:-|$)/.test(language(item)))
+    ?? voices.find(item => /^(?:zh|cmn)(?:-|$)/.test(language(item)) && !/-(?:hk|mo)(?:-|$)/.test(language(item)));
+  if (voices.length && !voice) {
+    audioStatus.textContent = '找不到華語語音，請在裝置的語音設定中加入中文語音。';
+    return;
+  }
+
+  const [, title, author, , verses, meaning] = poems[Number(button.dataset.poemIndex)];
+  const texts = [
+    `${plainText(title)}。${plainText(author)}。${verses.map(plainText).join(' ')}`,
+    `白話說明。${plainText(meaning)}`
+  ];
+  const utterances = texts.map(text => {
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = voice?.lang ?? 'zh-TW';
+    if (voice) utterance.voice = voice;
+    utterance.rate = .85;
+    return utterance;
+  });
+  const reading = { button, utterances };
+  activeReading = reading;
+  setReadingButton(button, true);
+  utterances[utterances.length - 1].onend = () => {
+    if (activeReading !== reading) return;
+    setReadingButton(button, false);
+    activeReading = null;
+  };
+  for (const utterance of utterances) {
+    utterance.onerror = () => {
+      if (activeReading !== reading) return;
+      stopReading();
+      audioStatus.textContent = '無法播放朗讀，請確認裝置已啟用中文語音。';
+    };
+    speech.speak(utterance);
+  }
+});
+window.addEventListener('pagehide', stopReading);
+
+for (const [index, [page, title, author, picture, verses, meaning]] of poems.entries()) {
+  const printedPage = index + 1;
   const check = page === 16 || page === 19;
   const recipient = page >= 7 && page <= 12;
   const format = page < 15 ? '五言絕句|ㄨˇ ㄧㄢˊ ㄐㄩㄝˊ ㄐㄩˋ' : '七言絕句|ㄑㄧ ㄧㄢˊ ㄐㄩㄝˊ ㄐㄩˋ';
   const recite = annotated(check ? '我會唸這首詩了，|ㄨㄛˇ ㄏㄨㄟˋ ㄋㄧㄢˋ ㄓㄜˋ ㄕㄡˇ ㄕ ㄌㄜ˙' : '我會背這首詩了，|ㄨㄛˇ ㄏㄨㄟˋ ㄅㄟˋ ㄓㄜˋ ㄕㄡˇ ㄕ ㄌㄜ˙');
   const listen = recipient ? `${annotated('也背給|ㄧㄝˇ ㄅㄟˋ ㄍㄟˇ')}${writeLine('short')}${annotated('聽。|ㄊㄧㄥ')}`
     : annotated('請爸媽聽聽看。|ㄑㄧㄥˇ ㄅㄚˋ ㄇㄚ ㄊㄧㄥ ㄊㄧㄥ ㄎㄢˋ');
-  const signature = check ? '父母查核：|ㄈㄨˋ ㄇㄨˇ ㄔㄚˊ ㄏㄜˊ' : '家長簽名：|ㄐㄧㄚ ㄓㄤˇ ㄑㄧㄢ ㄇㄧㄥˊ';
-  document.querySelector('#pages').insertAdjacentHTML('beforeend', `<article class="sheet poem" id="page-${printedPage}">
+  const signature = '家長簽名：|ㄐㄧㄚ ㄓㄤˇ ㄑㄧㄢ ㄇㄧㄥˊ';
+  pages.insertAdjacentHTML('beforeend', `<article class="sheet poem" id="page-${printedPage}">
     <header class="student"><span>${check ? '（　）年（　）班' : grades}</span><span>${check ? '座號：（　）' : seat}</span><span>${page === 16 ? '姓名：【　　　　　】' : nameField}</span></header>
-    <div class="poem-heading"><h1>${annotated(title)}</h1><p>${annotated(format)} <span>${annotated(author)}</span></p></div>
+    <div class="poem-heading">
+      <div class="poem-title">
+        <h1>${annotated(title)}</h1>
+        <button type="button" class="poem-audio" data-poem-index="${index}" aria-pressed="false" aria-label="朗讀《${plainText(title)}》與白話說明" title="朗讀古詩與白話說明">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <g class="poem-audio-speaker"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07m3.53-10.6a10 10 0 0 1 0 14.14"/></g>
+            <rect class="poem-audio-stop" x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/>
+          </svg>
+        </button>
+      </div>
+      <p>${annotated(format)} <span>${annotated(author)}</span></p>
+    </div>
     <div class="verses">${verses.map(verse => `<p>${annotated(verse)}</p>`).join('')}</div>
+    <p class="poem-meaning"><strong>${annotated('白話說明：|ㄅㄞˊ ㄏㄨㄚˋ ㄕㄨㄛ ㄇㄧㄥˊ')}</strong>${annotated(meaning)}</p>
     <div class="poem-art">${scene(picture)}</div>
     <footer><div class="signature"><span>${recite}${listen}</span><span>${annotated(signature)}${writeLine()}${check ? '。' : ''}</span></div><b>${printedPage}</b></footer>
   </article>`);

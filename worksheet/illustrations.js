@@ -273,8 +273,8 @@ Object.assign(extras, {
   dungbeetle: group('translate(8 1) scale(.47)', path(outlines.beetle)) + circle(40, 35, 12)
 });
 
-function svg(contents, viewBox = '0 0 64 48', stroke = 1.6) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}" stroke="currentColor" stroke-width="${stroke}" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true">${contents}</svg>`;
+function svg(contents, viewBox = '0 0 64 48', stroke = 1.6, alignment = '') {
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}"${alignment ? ` preserveAspectRatio="${alignment}"` : ''} stroke="currentColor" stroke-width="${stroke}" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true">${contents}</svg>`;
 }
 
 function drawing(subject) {
@@ -286,53 +286,114 @@ function icon(subject) {
   return (outlines[subject] ? path(outlines[subject]) : '') + (extras[subject] ?? '');
 }
 
-const place = (subject, x, y, scale = 1) => group(`translate(${x} ${y}) scale(${scale})`, icon(subject));
-const ridges = path('M5 137q23-19 42-49l28-28 36 35 23-18 49 55m-50-26 65-68 56 56 27-26q28 43 74 66M15 144q31-3 59 0m92-3q27 3 47-3m57 4 75-1');
-const river = path('M5 165q57-18 105-5t108-5q59-14 137-3m-348 44q60-24 122-12t110-4 114-2M19 207h51m25-1h27m75-11h51m39-27h22m-230 3h34m37-15h43m101 41h57');
-const pine = (x, y, scale) => group(`translate(${x} ${y}) scale(${scale})`, '<path fill="white" d="M21 36h5v46h-5ZM25 1l17 17H31l16 12H33l9 10-17-5-17 5 10-10H4l15-12H9Z"/>' + path('M16 82h16M24 13l1-11m-5 30 5-11 9 11'));
-const star = (x, y) => group(`translate(${x} ${y})`, path('M0-8 2-2 8 0 2 2 0 8-2 2-8 0-2-2Z'));
-const boat = path('M96 167q58 10 132-3l-16 21q-50 13-96-1Zm23 9q52 8 97-4');
-const village = (x, y) => place('house', x, y, .65) + place('house', x + 36, y + 7, .54) + place('house', x + 65, y + 1, .72);
+const coloringShape = data => `<path fill="white" d="${data}"/>`;
+const stamp = (contents, x, y, scale = 1) => group(`translate(${x} ${y}) scale(${scale})`, contents);
+const cloud = (x, y, scale) => stamp(coloringShape('M12 36C-3 36-1 17 13 17c0-15 24-21 33-6 13-8 26 0 26 11 17 1 16 14 3 14Z'), x, y, scale);
+const star = (x, y, scale) => stamp(coloringShape('M0-12 3-4 12 0 3 4 0 12-3 4-12 0-3-4Z'), x, y, scale);
+const hill = coloringShape('M8 164Q75 146 112 106q16-17 31 1 49 41 83 35 47-9 77-41 18-20 49 26v76H8Z');
+const meadow = coloringShape('M8 179q68-33 142-12 106 28 202-5v48H8Z');
+const stream = coloringShape('M8 161q76 17 156-2 101-25 188 5v46H8Z') + path('M19 188q23 5 50 0m206 0q31-7 59 0m-168 12q16 3 38 0');
+const pine = (x, y, scale) => stamp(
+  coloringShape('M37 71h19l5 30H31Z') + coloringShape('M11 51Q34 34 45 4q3-7 7 0 14 31 35 47l-17 1q8 12 24 23-40 21-91 0 16-11 25-23Z') +
+  path('M24 54q11 3 24-3 13 6 24 2'), x, y, scale);
+const cottage = (x, y, scale) => stamp(
+  coloringShape('M9 27h58v40H9Z') + coloringShape('M3 28Q22 19 37 2q14 17 36 26-33 13-70 0Z') +
+  path('M31 67V47q7-8 14 0v20M17 40h9v11h-9Zm35 0h8v11h-8Z'), x, y, scale);
+const childFace = coloringShape('M14 25C8 6 44 2 46 23c5 18-8 26-17 26S10 39 14 25Z') +
+  coloringShape('M13 25C5 9 18 3 26 5q3-8 12-3 5 2 3 7 11 4 6 17-8-2-12-10-8 9-22 9Z') +
+  path('M22 30v1m15-2v1m-11 6q4 5 8 0');
+const sceneHand = (x, y, angle, mirror = false) => group(`translate(${x} ${y}) rotate(${angle})${mirror ? ' scale(-1 1)' : ''}`,
+  coloringShape('M-4.5-3h9l.5 4q2-1 3 1 1 3-3 4-1 5-5 5-5 0-5.5-5Z') + path('M5 1Q3 2 3 4'));
+const child = (x, y, scale = 1, gesture = false) => stamp(
+  coloringShape('M17 78h11v21H10q-4-8 7-10Zm20 0h11v12q11 2 7 9H36Z') +
+  (gesture ? sceneHand(8.5, 63.5, 29) + sceneHand(58, 40.5, -124, true) :
+    sceneHand(7.5, 69.5, 24) + sceneHand(58, 69.5, -27, true)) +
+  coloringShape(gesture ? 'M21 44Q9 44 4 61l9 5 6-8-7 24q21 7 42-1l-8-26 15-10-6-9-17 10Z' :
+    'M21 44Q8 44 2 67l11 5 6-12-7 22q20 8 42 0l-7-22 6 12 10-5Q57 46 39 44Z') +
+  path('m22 48 21 17m-4-17-9 8m-13 14q16 5 33 0') + childFace, x, y, scale);
+const robeSleeve = coloringShape('M11 24Q25 12 43 22l14 18-12 8-12-12-19 7Z');
+const rock = (x, y, scale) => stamp(coloringShape('M2 28Q1 11 21 4 40-5 58 13l9 15q-34 13-65 0Z'), x, y, scale);
+const leaves = (x, y, scale) => stamp(coloringShape('M28 52Q10 47 4 30q15-2 24 14Q25 16 36 2q10 13-2 42 12-15 26-12-6 15-29 20Z'), x, y, scale);
+const flower = (x, y, scale) => stamp(
+  path('M0 18v48') + coloringShape('M0 63q-24-2-25-19 17-1 25 17 8-22 25-22-2 18-25 24Z') +
+  coloringShape('M-9-8C-28-20-6-36 0-16c11-19 31 0 12 9 22 0 19 23 1 18 9 18-17 23-18 4-16 13-30-7-10-15-14-3-3-21 6-8Z') + circle(0, 0, 7), x, y, scale);
+const butterfly = (x, y, scale) => stamp(
+  coloringShape('M0 0C-33-35-46-9-23 10c-17 20 12 26 23 2 12 24 39 18 23-2C46-9 32-35 0 0Z') +
+  ellipse(0, 8, 4, 12) + path('M-2-4q-1-11-9-12m13 12q1-11 9-12m-17 24q-10-15-18-13m30 13q10-15 18-13'), x, y, scale);
+const birdInSky = (x, y, scale) => stamp(coloringShape('M0 14Q11 3 26 14 37 2 54 9L34 20l-7 7-7-7Z'), x, y, scale);
+const strawHat = coloringShape('M0 28Q9 13 35 0q25 12 36 28-31 13-71 0Z') + path('M8 24q25 7 54 0');
+const boat = coloringShape('M78 160q95 20 204-2l-27 38q-73 15-146 0Z') + path('M91 174q85 18 179 0');
 
 const scenes = {
-  hermit: () => ridges + pine(39, 38, 1.72) + pine(255, 87, .87) + place('cloud', 161, 11, .83) +
-    place('swallow', 126, 41, .5) + path('M6 183q27 10 62 3m-49 21q57-5 97-29 40-22 84 1 45 27 95 25m-71-21q32-8 60 0 24 11 70 3m-185 9 12-3') +
-    person(153, 144, 1.14) + person(203, 140, 1.34) + place('mushroom', 86, 175, .55),
-  rest: () => ridges + pine(184, 37, 2.12) + pine(53, 89, .78) + place('cloud', 57, 34, 1.07) +
-    group('translate(153 163) rotate(-72) scale(.98)', person(0, 0)) + path('M118 186q-5-16 18-21 13 1 15 17l-15 10Zm-95 11q87-26 137-4 43 19 100 8m-62-23q10-11 37-8 62 12 112 1') + place('grass', 243, 163, .93),
-  autumn: () => ridges + circle(274, 44, 22) + pine(56, 61, 1.42) + pine(283, 107, .92) +
-    person(169, 147, 1.24) + path('M19 194q48 1 80-19 36-25 90-4 52 20 151 19m-154-39 17-13 13 10-15 12Zm17-13v10l13 0m-81-7-15-22m1 87q26-5 48-3') +
-    place('leaf', 117, 61, .38) + place('leaf', 221, 100, .32) + place('leaf', 92, 175, .38),
-  snowpeaks: () => path('M2 161 68 84l25 22 61-81 55 71 22-16 49 47 28-40 50 62M37 121l31-37 25 22 26-35 13 4 22-50 17 45 13-4 25 20 22-16 20 20m34 21 23-34 14 18m-207 1 13-15 26-13m25 58q67-7 117 14m-282 26q95-12 154 1 73 18 174 7') +
-    place('cloud', 216, 32, 1.23) + village(151, 151) + pine(7, 136, .7) + pine(55, 150, .58) + pine(305, 125, .91),
-  fisher: () => ridges + river + boat + group('translate(164 119)', path('M-22 13 0-7 23 13Zm9 0q0 12 13 12 9-2 10-12m-24 8-14 28q17 8 46 0L10 23m-23 5 25 15 17-8m-10 4 22-36Q67-14 86 0l-4 30m0 0q-5 6-8 1m-83-16 6-7m0 20-16 17m7-24-9 20')) +
-    dots([[65, 92], [84, 55], [107, 96], [233, 85], [240, 56], [280, 76], [299, 112], [54, 117]], 1.6),
-  sunset: () => circle(257, 65, 34) + ridges + path('M5 173q82-20 162-4t186-7M5 197q67-16 132-6 124 17 217-5m-92-64h78m-42 8h48m-87-114h23m-70 6h25') +
-    place('carriage', 85, 111, 1.53) + place('bird', 29, 34, .44) + place('swallow', 60, 33, .42) + place('grass', 251, 157, .9),
-  crossing: () => ridges + river + village(218, 99) + person(111, 124, 1.43) + person(164, 123, 1.15) +
-    path('M18 155 94 145m94-9 62-6m-70 51q16-10 23-21m-103-36-14-8m28 22 18-18 11 1m70 21 13-16m-188 53h44'),
-  templenight: () => place('moon', 250, 12, 1.15) + [star(71, 37), star(102, 69), star(199, 31), star(224, 55), star(308, 89), star(50, 81)].join('') +
-    path('M5 202q35-46 62-58l64 25 31-22 52 29 24-10 111 33M129 164v-47m85 59v-59m-102 0q36-8 60-33 20 25 62 33Zm42 46v-33h33v33m-16-33v33m-60-45h127m-122 5h117m12 43V91m-32 89v-47m45 42 39 13v-38l-39-13Zm1-29 38 14m-20-27v38') + person(264, 117, .89),
-  solitude: () => ridges + place('cloud', 125, 19, 1.09) + place('swallow', 251, 57, .54) + place('swallow', 278, 51, .42) +
-    path('M5 195q47-40 103-27 21 7 48 10 68-14 128 11l70 5m-275-17q35 13 62 7m113 12 38-1m-166-30 8-13 18 7 27 2 4 9-40 4Zm-1 14h44') + group('translate(152 136) scale(1.13)', face(0, 0) + path('M-5 6l-7 14 8 5 10-6 6 10-13 1-8-3 2-9m9-10 9 11 9 4')) + pine(33, 89, 1.02),
-  farmer: () => circle(283, 47, 19) + path('M281 20v-9m1 72v-9m-31-27h-12m88 0h-12m-52-19-9-8m48 48 9 7m-1-54-9 9m-46 43 10-9M6 156q93-26 174-15t175-3M5 166q86-25 160-15 102 20 188-1M7 192q65-19 116-17m-105 33q36-13 69-14m113-27q82 10 153-5m-172 35q85 10 170-9') +
-    person(151, 109, 1.62) + path('M119 107 151 83l38 20q-27 13-70 4Zm35 37-28 58m0 0-17 7-12-4 18-7Zm59-81 3 6m-81 3-3 7') + place('rice', 24, 132, .9) + place('rice', 251, 123, .9),
-  smallpine: () => pine(161, 41, 1.77) + pine(259, 97, 1.03) + person(122, 132, 1.43) +
-    place('bulbul', 232, 46, .83) + path('M6 192q51-14 110-6 82 13 133 1 47-13 104 6m-180-25 20-25 15-1m-43 52 20-2m-73 7-28-3') + place('grass', 77, 156, .68) + place('grass', 268, 156, .65),
-  moonvillage: () => ridges + circle(263, 49, 28) + star(315, 32) + star(218, 34) + star(288, 98) + village(171, 107) +
-    path('M5 31h91v165H5m14-111h61m-30-54v165M5 196h122m-47-27q32-8 57-3m-25 24q69-16 106-11 67 19 134 10m-275 9q59-6 96-3') + place('bed', 22, 126, .92),
-  springsun: () => path('M2 163h132v-54h224m-224 14h224m-224 18h224m-224 18h224m-224 18h224m-224 18h224m-201-72v18m44-18v18m42-18v18m44-18v18m44-18v18m-152 0v18m44-18v18m42-18v18m44-18v18m44-18v18') +
-    place('butterfly', 214, 27, 1.14) + place('butterfly', 110, 53, .58) + place('chrysanthemum', 21, 112, 1.95) + place('orchid', 146, 115, 1.43) + place('lotus', 262, 139, 1.27),
-  brothers: () => ridges + path('M4 203q66-11 128-49 47-29 110-25 66 8 111-23m-318 59q78-18 120-47 54-41 114-40m-102 94q75 13 151 4') +
-    person(75, 141, 1.05) + person(127, 120, .97) + person(176, 98, .9) + person(291, 131, 1.2) +
-    place('mulberry', 81, 113, .39) + place('mulberry', 130, 94, .36) + place('mulberry', 178, 73, .36) + pine(320, 127, .87),
-  rainroad: () => ridges + village(229, 85) + path('M6 212q67-47 148-55 66-6 96-42m-183 103q61-42 131-52 58-12 69-49m-219-55-8 12m30-13-8 12m30-15-8 12m30-11-8 12m28-27-8 12m26-11-8 12m-55 28-8 12m39-11-8 12m39-13-8 12m35-23-8 12m40-37-8 12m29-12-8 12m-80 54 28-11') +
-    person(111, 138, 1.46) + person(177, 139, 1.02) + place('cow', 214, 134, 1.27) + place('umbrella', 62, 90, 1.42) + place('chrysanthemum', 276, 161, .7),
-  winecup: () => ridges + circle(280, 65, 23) + path('M6 171q89-21 165-7 96 17 181-4m-348 22q90-16 145-10m82 7q61 8 120-8m-315 28h39m180-1h62M107 154q-3-11 10-15 15-4 32 3l8 8-11 5-9-4-12 4-10 13-7-1 7-12Zm13-15 6-8 3 9m11 1 8-10v12') +
-    group('translate(179 95)', path('M-13 6h26l-4 14q-9 9-18 0Zm13 17v11m-10 0h20')) + place('grapes', 42, 136, .88) +
-    group('translate(233 104) rotate(26) scale(1.05)', path('M12 2h7v19q19 10 19 25 0 11-18 12-19-1-19-12 0-13 11-23Zm2 5h4m-3 0v42m3-41v42m-8-18h12m-13 7h14m-12 12h13')) + place('soldier', 72, 81, 1.07)
+  hermit: () => cloud(123, 24, 1.05) + hill + meadow + pine(13, 34, 1.52) + pine(282, 93, .69) +
+    child(129, 108, .84, true) + child(207, 92, 1.08) + leaves(67, 170, .64) + rock(264, 180, .8),
+  rest: () => cloud(38, 24, 1.08) + hill + meadow + pine(191, 24, 1.72) + rock(54, 151, 1.05) +
+    group('translate(68 169) rotate(-12)', coloringShape('M34-4Q58-17 90-10l36 22-8 13L84 7l-6 12H22Z') +
+      coloringShape('M71 10l16 8 15 1q7 8 0 9H74Zm40 9 10-11 18 9q4 9-6 9Z') +
+      sceneHand(70, 20, -34, true) + stamp(robeSleeve, 19, -24, 1) + stamp(childFace, -4, -31, .87)) + leaves(302, 163, .76),
+  autumn: () => circle(263, 48, 30) + hill + meadow + pine(20, 36, 1.29) + pine(279, 96, .73) +
+    child(161, 106, .92) + stamp(coloringShape('M4 13 22 2l22 11v28l-22 9-18-10Z') + path('M4 13l18 8 22-8M22 21v29m-9-38q0-9 9-9t9 9'), 210, 96, .76) +
+    leaves(134, 50, .62) + leaves(69, 166, .65),
+  snowpeaks: () => cloud(239, 26, 1.15) + coloringShape('M8 168 74 88l34 32 56-88 66 88 29-24 93 72v37H8Z') +
+    path('m49 119 12 4 13-10 23 12m41-52 12 8 14-16 13 14 12-4m47 42 13 5 11-9 25 11') + meadow +
+    pine(18, 117, .82) + pine(70, 139, .63) + cottage(144, 135, .98) + cottage(214, 152, .68) + pine(271, 119, .83),
+  fisher: () => hill + stream + star(56, 35, .48) + star(98, 65, .4) + star(306, 37, .48) +
+    star(267, 93, .37) + star(327, 113, .4) +
+    path('M185 159 231 100q34-30 62-7v72') + circle(293, 169, 4) +
+    stamp(coloringShape('M12 50q26-25 58 5l-2 25H7Z') + stamp(childFace, 10, 21, .82) +
+      stamp(strawHat, 0, 13, .92) + sceneHand(74, 61, -135, true) +
+      coloringShape('M39 63l18 5 13-11 8 8-18 13-24-4Z'), 117, 97, .95) + boat,
+  sunset: () => circle(250, 70, 46) + cloud(22, 33, 1.1) + hill + meadow + birdInSky(165, 25, .63) +
+    stamp(coloringShape('M1 34h16V13Q32-2 64 8l18 27v31H1Z') + path('M17 34h65m-55-7V16q11-8 29-4l8 15Zm55 25h26') +
+      '<g fill="white">' + circle(53, 65, 23) + circle(53, 65, 7) + '</g>' + path('M53 43v15m0 14v15m-22-22h15m14 0h15'), 57, 107, 1.01) +
+    stamp(coloringShape('M7 57Q16 45 8 25q15-4 24 17l41-4 14-24 9 3 4-11 8 13 16 10-5 13-17-2-13 24-2 22H75l-3-21-31 5-9 16H20l2-22Z') +
+      path('M74 39q10 8 22 12m3-21h.5m-54 9q-2 12 7 16'), 159, 99, .99) + leaves(292, 146, .88),
+  crossing: () => cloud(73, 25, 1.24) + hill + cottage(254, 91, .88) + stream + boat +
+    path('M199 141q29 22 52 28m-24-8 75 32-6 10-75-35Z') + child(150, 80, .83) + rock(16, 174, .6),
+  templenight: () => coloringShape('M299 19q37 27 8 56-25 22-52-3 51 1 44-53Z') +
+    star(54, 40) + star(103, 71, .74) + star(207, 28, .82) + star(246, 56, .67) + star(320, 108, .71) +
+    hill + coloringShape('M96 167h155v26q-80 26-155 0Z') +
+    coloringShape('M119 112h110v59H119Z') + coloringShape('M102 117q44-10 72-40 28 29 72 39-65 23-144 1Z') +
+    coloringShape('M143 71h62v40h-62Z') + coloringShape('M128 77q31-6 46-31 17 23 46 31-47 15-92 0Z') +
+    path('M155 100V88h12v14m15 0V88h12v12m-36 72v-35q16-15 32 0v35m-16-42v41m-46-38h17v18h-17Zm75 0h17v18h-17Z') +
+    child(244, 115, .76, true) + pine(36, 109, .73),
+  solitude: () => cloud(76, 23, 1.17) + birdInSky(265, 30, .9) + birdInSky(223, 63, .58) +
+    coloringShape('M8 171q56-39 103-47l39-31q19-14 34 1l38 25 51-37q13-11 30 2l49 49v70H8Z') + meadow +
+    rock(100, 167, 1.04) + stamp(coloringShape('M11 49q-12 1-10 23l-5 9 20 8 19-4 15 2q15-9 1-20l-9-15Z') +
+      path('M12 61q5 14 26 13m-19 9 19-9') + sceneHand(38, 74, -75) + childFace, 125, 107, .9) + pine(242, 86, 1.13),
+  farmer: () => circle(277, 48, 27) + path('M277 10V4m0 88v-7m-37-37h-9m92 0h-9m-63-27-7-7m58 59 7 7m0-66-7 7m-51 52-7 7') +
+    meadow + path('M18 193q68-21 128-9m65-11q72-4 129-17m-111 43q60 0 109-16') +
+    leaves(25, 139, 1.22) + leaves(268, 129, 1.39) + coloringShape('M177 166 105 198l-5-5 72-32Zm-78 26-17 6 1 10 25-10Z') +
+    child(156, 91, 1.08) + stamp(strawHat, 146, 83, 1.07),
+  smallpine: () => cloud(36, 24, 1.12) + meadow + pine(191, 60, 1.42) +
+    child(83, 104, .92, true) + leaves(51, 173, .65) + birdInSky(256, 31, 1.14) + rock(282, 180, .86),
+  moonvillage: () => coloringShape('M184 20h156v129H184Z') + circle(264, 65, 26) + star(308, 49, .65) + star(217, 49, .6) +
+    cottage(236, 96, .62) + cottage(284, 107, .47) + path('M188 130q36-7 49 0m68 0h31') + rect(179, 146, 166, 10, 2) +
+    path('M8 201h344') + coloringShape('M17 107q0-10 10-10h8q8 0 8 8v36h119q12 0 12 13v44h-12v-14H29v14H17Z') +
+    coloringShape('M43 140q0-23 11-23h27q13 0 15 23Z') + path('M29 166h133m-56-24v24m17-24v24') + child(192, 97, 1.02),
+  springsun: () => cloud(33, 25, .86) + meadow +
+    coloringShape('M169 103h178v76q-80 25-178 6Z') + coloringShape('M161 94h193v14H161Z') +
+    path('M169 132h178m-178 23h178m-132-46v23m82-23v23m-43 0v23m-40 0v20m82-20v20') +
+    flower(67, 140, .89) + leaves(107, 163, .65) + flower(286, 151, .81) + butterfly(248, 55, 1.12) + butterfly(125, 76, .63),
+  brothers: () => cloud(30, 24, 1) + coloringShape('M8 176q56-14 112-49 41-29 82-37 55-12 150-38v157H8Z') +
+    path('M26 203q44-10 107-46 42-25 89-32 57-9 112-37') +
+    child(65, 131, .67) + child(129, 103, .7, true) + child(200, 72, .77) +
+    leaves(72, 112, .35) + leaves(138, 83, .34) + leaves(207, 51, .38) + pine(271, 98, .82),
+  rainroad: () => cloud(27, 24, 1.15) + cloud(129, 15, 1.06) + cloud(246, 25, 1.07) +
+    path('m59 77-7 12m73-20-7 12m66-23-7 12m59-11-7 12m68-4-7 12m-81-4-7 12m-190-8-7 12') +
+    meadow + cottage(263, 89, .95) + path('M13 208q77-39 162-30 82 8 118-30') +
+    path('M99 111v68q0 10-10 10t-10-10') + child(96, 110, .88) +
+    coloringShape('M40 111q59-87 118 0-13-11-29 0-15-11-30 0-16-11-30 0-15-10-29 0Z') +
+    path('M69 111q9-32 30-44 21 12 30 44m-30-44v-7') + child(197, 109, .91, true) + flower(314, 159, .57),
+  winecup: () => circle(279, 51, 29) + star(222, 30, .67) + star(324, 82, .57) + hill + meadow +
+    stamp(coloringShape('M18 12q26-15 67 0l-8 44q-5 34-25 35-21-1-26-35Z') +
+      ellipse(52, 12, 33, 9) + coloringShape('M46 90h12v21q19 4 21 14H25q2-10 21-14Z') + path('M25 39q26 12 53 0'), 111, 67, 1.17) +
+    stamp(path('M30 18Q28 4 44 2') + coloringShape('M31 18Q8 19 8 3q21-6 23 15Z') +
+      '<g fill="white">' + dots([[14, 32], [31, 28], [49, 33], [23, 47], [40, 48], [31, 63]], 10) + '</g>', 32, 118, 1.02) +
+    group('translate(266 76) rotate(25)', coloringShape('M-8 2h17v47q4 14 17 24 22 28-2 49-23 17-47 0-24-21-2-49Q-8 58-8 49Z') +
+      path('M-8 18h17m-17 13h17m-17 13h17m-8-38v81m6-81v81m-17 2h29m-31 12h33'))
 };
 
 function scene(subject) {
-  return svg(scenes[subject](), '0 0 360 224', 1.35);
+  return svg(group('scale(1 1.1375)', scenes[subject]()), '0 -1.4 360 246.4', 2.35, 'xMidYMax');
 }
