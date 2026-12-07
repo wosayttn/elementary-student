@@ -1,0 +1,46 @@
+---
+layout: null
+---
+<!doctype html>
+<html lang="zh-Hant-TW">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>學習單目錄</title>
+<style>
+  body { margin: 0; color: #141414; background: #e6ebeb; font: 1rem/1.6 "Microsoft JhengHei", "Noto Sans CJK TC", sans-serif; }
+  main { max-width: 36rem; margin: 0 auto; padding: 2rem 1rem; }
+  h1 { margin: 0 0 1rem; font-size: 1.75rem; }
+  ul { margin: 0; padding: 0; list-style: none; border-top: 1px solid #b5c3c0; }
+  li { border-bottom: 1px solid #b5c3c0; }
+  li > * { display: block; padding: .75rem; overflow-wrap: anywhere; }
+  a { color: #214b43; }
+  a:hover, a:focus-visible { background: #fff; }
+</style>
+<main>
+  <h1>學習單目錄</h1>
+  <ul>
+    {%- assign worksheets = site.static_files | concat: site.pages | sort_natural: 'path' -%}
+    {%- assign has_worksheets = false -%}
+    {%- for file in worksheets -%}
+      {%- assign path = file.path | prepend: '/' | replace_first: '//', '/' -%}
+      {%- assign filename = path | remove_first: '/worksheet/' -%}
+      {%- assign extension = filename | slice: -5, 5 | downcase -%}
+      {%- assign lower_name = filename | downcase -%}
+      {%- if filename contains '/' or extension != '.html' or lower_name == 'index.html' -%}
+        {%- continue -%}
+      {%- endif -%}
+      {%- assign has_worksheets = true -%}
+      {%- assign label = filename | size | minus: 5 -%}
+      {%- if file.url -%}
+        {%- assign href = file.url | relative_url -%}
+      {%- else -%}
+        {%- assign href = filename | url_encode | replace: '+', '%20' | prepend: './' -%}
+      {%- endif %}
+    <li><a href="{{ href | escape }}">{{ filename | slice: 0, label | escape }}</a></li>
+    {%- endfor -%}
+    {%- unless has_worksheets %}
+    <li><span>目前沒有學習單。</span></li>
+    {%- endunless %}
+  </ul>
+</main>
+</html>

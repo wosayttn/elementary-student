@@ -1,0 +1,43 @@
+---
+layout: null
+---
+<!doctype html>
+<html lang="zh-Hant-TW">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>國小學習資源</title>
+<style>
+  body { margin: 0; color: #141414; background: #e6ebeb; font: 1rem/1.6 "Microsoft JhengHei", "Noto Sans CJK TC", sans-serif; }
+  main { max-width: 36rem; margin: 0 auto; padding: 2rem 1rem; }
+  h1 { margin: 0 0 1rem; font-size: 1.75rem; }
+  ul { margin: 0; padding: 0; list-style: none; border-top: 1px solid #b5c3c0; }
+  li { border-bottom: 1px solid #b5c3c0; }
+  li > * { display: block; padding: .75rem; overflow-wrap: anywhere; }
+  a { color: #214b43; }
+  a:hover, a:focus-visible { background: #fff; }
+</style>
+<main>
+  <h1>國小學習資源</h1>
+  <ul>
+    {%- assign entries = site.static_files | concat: site.pages -%}
+    {%- assign has_directories = false -%}
+    {%- for entry in entries -%}
+      {%- assign path = entry.path | prepend: '/' | replace_first: '//', '/' | remove_first: '/' | split: '/' -%}
+      {%- if path.size != 2 or path.last != 'index.html' -%}
+        {%- continue -%}
+      {%- endif -%}
+      {%- assign has_directories = true -%}
+      {%- assign directory = path.first -%}
+      {%- if entry.url -%}
+        {%- assign href = entry.url | relative_url -%}
+      {%- else -%}
+        {%- assign href = directory | url_encode | replace: '+', '%20' | prepend: './' | append: '/' -%}
+      {%- endif %}
+    <li><a href="{{ href | escape }}">{{ directory | escape }}</a></li>
+    {%- endfor -%}
+    {%- unless has_directories %}
+    <li><span>目前沒有學習資源。</span></li>
+    {%- endunless %}
+  </ul>
+</main>
+</html>
