@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>注音符號教學｜練習</title>
+<link rel="stylesheet" href="worksheet.css">
+<main id="pages"></main>
+<noscript>請啟用 JavaScript，以排版及列印。</noscript>
+<script src="worksheet.js"></script>
+<script src="illustrations.js"></script>
+<script>
+const exercises = [
+  ['聲調練習 1：二、三聲的分辨', '聲調', [
+    'castle|ㄔㄥ? ㄅㄠˇ', 'children|ㄦˊ ㄊㄨㄥ?', 'flute|ㄓˊ ㄉㄧ?', 'bird|ㄇㄚ? ㄑㄩㄝˋ', 'mantis|ㄊㄤ? ㄌㄤ?', 'wolf|ㄧㄝ? ㄌㄤ?', 'ladybug|ㄆㄧㄠ? ㄔㄨㄥ?',
+    'cow|ㄏㄨㄤ? ㄋㄧㄡ?', 'deer|ㄒㄩㄣ? ㄌㄨˋ', 'hippo|ㄏㄜ? ㄇㄚ?', 'beaver|ㄏㄜˊ ㄌㄧ?', 'raccoon|ㄨㄢ? ㄒㄩㄥ?', 'squid|ㄧㄡ? ㄩ?', 'camel|ㄌㄨㄛˋ ㄊㄨㄛ?',
+    'giraffe|ㄔㄤ? ㄐㄧㄥ? ㄌㄨˋ', 'parrot|ㄧㄥ ㄨ?', 'pool|ㄧㄡ? ㄩㄥ? ㄔ?', 'pencil|ㄑㄧㄢ ㄅㄧ?', 'bulbul|ㄅㄞˊ ㄊㄡ? ㄨㄥ', 'cuttlefish|ㄨ ㄗㄟ?', 'emu|ㄦˊ ㄇㄧㄠ?'
+  ]],
+  ['聲調練習 2：二、三聲的分辨', '聲調', [
+    'bedroom|ㄨㄛˋ ㄈㄤ?', 'sweater|ㄇㄠ? ㄧ', 'handbag|ㄆㄧ? ㄅㄠ', 'dolphin|ㄏㄞ? ㄊㄨㄣ?', 'donkey|ㄇㄠ? ㄌㄩ?', 'butterfly|ㄏㄨ? ㄉㄧㄝ?', 'loquat|ㄆㄧ? ㄆㄚ˙',
+    'bird|ㄒㄧㄠˇ ㄋㄧㄠ?', 'rice|ㄉㄠˋ ㄇㄧ?', 'corn|ㄩˋ ㄇㄧ?', 'tooth|ㄧㄚ? ㄔ?', 'brush|ㄇㄠ? ㄅㄧˇ', 'rag|ㄇㄛ? ㄅㄨˋ', 'acrobat|ㄅㄧㄠˇ ㄧㄢ?',
+    'durian|ㄌㄧㄡ? ㄌㄧㄢ?', 'crab|ㄆㄤ? ㄒㄧㄝˋ', 'witch|ㄨ ㄆㄛ?', 'child|ㄒㄧㄠˇ ㄆㄥ? ㄧㄡˇ', 'track|ㄘㄠ ㄔㄤ?', 'clown|ㄒㄧㄠˇ ㄔㄡ?', 'milk|ㄋㄧㄡ? ㄋㄞ?'
+  ]],
+  ['ㄝ、ㄟ的分辨', 'ㄝ或ㄟ', [
+    'flyingsquirrel|ㄈ_ ㄕㄨˇ', 'blackbear|ㄏ_ ㄒㄩㄥˊ', 'diver|ㄑㄧㄢˊ ㄕㄨ_ˇ', 'turtle|ㄨ ㄍㄨ_', 'cuttlefish|ㄨ ㄗ_ˊ', 'hedgehog|ㄘˋ ㄨ_ˋ', 'airplane|ㄈ_ ㄐㄧ',
+    'leaf|ㄧ_ˋ ㄗ˙', 'moon|ㄩ_ˋ ㄌㄧㄤˋ', 'butterfly|ㄏㄨˊ ㄉㄧ_ˊ', 'fall|ㄉㄧ_ˊ ㄉㄠˇ', 'crab|ㄆㄤˊ ㄒㄧ_ˋ', 'magnet|ㄘˊ ㄊㄧ_ˇ', 'bird|ㄇㄚˊ ㄑㄩ_ˋ',
+    'bow|ㄏㄨˊ ㄉㄧㄝˊ ㄐㄧ_ˊ', 'shoe|ㄆㄧˊ ㄒㄧ_ˊ', 'extinguisher|ㄇㄧ_ˋ ㄏㄨㄛˇ ㄑㄧˋ', 'wolf|ㄧ_ˇ ㄌㄤˊ', 'elder|ㄧ_ˊ ㄧ_˙', 'bottle|ㄎㄨㄤˋ ㄑㄩㄢˊ ㄕㄨ_ˇ', 'bucket|ㄕㄨ_ˇ ㄊㄨㄥˇ'
+  ]],
+  ['ㄡ、ㄛ、ㄨㄛ的分辨', 'ㄡ、ㄛ或ㄨㄛ', [
+    'tadpole|ㄎㄜ ㄉ_ˇ', 'watch|ㄕ_ˇ ㄅㄧㄠˇ', 'rag|ㄇ_ˇ ㄅㄨˋ', 'witch|ㄨ ㄆ_ˊ', 'carrot|ㄌ_ˊ ㄅㄛ', 'chrysanthemum|ㄏㄨㄚ ㄉ_ˇ', 'nest|ㄋㄧㄠˇ ㄨ_',
+    'jelly|ㄍ_ˇ ㄉㄨㄥˋ', 'train|ㄏ_ˇ ㄔㄜ', 'camel|ㄌ_ˋ ㄊ_ˊ', 'lefthand|ㄗ_ˇ ㄕㄡˇ', 'ear|ㄦˇ ㄉ_˙', 'ostrich|ㄊ_ˊ ㄋㄧㄠˇ', 'righthand|ㄧㄡˋ ㄕ_ˇ',
+    'groundhog|ㄊㄨˇ ㄅ_ ㄕㄨˇ', 'cup|ㄅ_ ㄌㄧˊ ㄅㄟ', 'duck|ㄔ_ˇ ㄒㄧㄠˇ ㄧㄚ', 'owl|ㄇㄠ ㄊ_ˊ ㄧㄥ', 'seagull|ㄏㄞˇ _', 'monkey|ㄏ_ˊ ㄗ˙', 'corridor|ㄗ_ˇ ㄌㄤˊ'
+  ]],
+  ['ㄛ、ㄜ的分辨', 'ㄜ或ㄛ', [
+    'crocodile|_ˋ ㄩˊ', 'beaver|ㄏ_ˊ ㄌㄧˊ', 'pigeon|ㄍ_ ㄗ˙', 'hippo|ㄏ_ˊ ㄇㄚˇ', 'penguin|ㄑㄧˋ _ˊ', 'swan|ㄅㄞˊ _ˊ', 'textbook|ㄎ_ˋ ㄅㄣˇ',
+    'teacher|ㄕㄤˋ ㄎ_ˋ', 'lefthand|ㄗㄨ_ˇ ㄕㄡˇ', 'stream|ㄒㄧㄠˇ ㄏ_ˊ', 'choir|ㄏ_ˊ ㄔㄤˋ', 'car|ㄑㄧˋ ㄔ_', 'snake|ㄉㄚˋ ㄕ_ˊ', 'rag|ㄇ_ˇ ㄅㄨˋ',
+    'buddha|ㄈ_ˊ ㄗㄨˇ', 'reader|ㄨㄞˋ ㄆ_ˊ', 'carrot|ㄌㄨㄛˊ ㄅ_˙', 'chrysanthemum|ㄧ ㄉㄨ_ˇ ㄏㄨㄚ', 'truck|ㄏㄨㄛˋ ㄔ_', 'gong|ㄌㄨ_ˊ ㄍㄨˇ', 'cup|ㄅ_ ㄌㄧˊ ㄅㄟ'
+  ]],
+  ['ㄓ、ㄗ的分辨', 'ㄓ或ㄗ', [
+    'spider|_ ㄓㄨ', 'origami|_ㄜˊ ㄓˇ', 'necklace|_ㄨ ㄅㄠˇ', 'paw|_ㄨㄚˇ ㄗ˙', 'newspaper|ㄅㄠˋ _ˇ', 'bun|ㄅㄠ _˙', 'stamp|ㄧㄣˋ _ㄤ',
+    'bath|ㄒㄧˇ _ㄠˇ', 'cuttlefish|ㄨ _ㄟˊ', 'lefthand|_ㄨㄛˇ ㄕㄡˇ', 'greeting|_ㄠˇ ㄢ', 'seed|ㄓㄨㄥˇ _ˇ', 'soccer|_ㄨˊ ㄑㄧㄡˊ', 'dumpling|_ㄨㄥˋ ㄗ˙',
+    'syringe|ㄉㄚˇ _ㄣ', 'kite|ㄈㄥ _ㄥ', 'station|ㄔㄜ _ㄢˋ', 'lychee|ㄌㄧˋ _', 'alarm|ㄋㄠˋ _ㄨㄥ', 'chef|_ㄨˇ ㄘㄞˋ', 'octopus|_ㄤ ㄩˊ'
+  ]],
+  ['ㄚ、ㄤ的分辨', 'ㄚ或ㄤ', [
+    'bird|ㄇ_ˊ ㄑㄩㄝˋ', 'frog|ㄑㄧㄥ ㄨ_', 'elephant|ㄉ_ˋ ㄒㄧㄤˋ', 'horn|ㄌ_ˇ ㄅㄚ˙', 'house|ㄐㄧ_ ㄌㄧˇ', 'peanut|ㄏㄨ_ ㄕㄥ', 'snail|ㄍㄨ_ ㄋㄧㄡˊ',
+    'crab|ㄆ_ˊ ㄒㄧㄝˋ', 'wave|ㄏㄞˇ ㄌ_ˋ', 'bell|ㄌㄧㄥˊ ㄉ_', 'pond|ㄔˊ ㄊ_ˊ', 'choir|ㄔ_ˋ ㄍㄜ', 'trousers|ㄔ_ˊ ㄎㄨˋ', 'mulberry|ㄙ_ ㄧㄝˋ',
+    'mushroom|ㄒㄧ_ ㄍㄨ', 'beach|ㄕ_ ㄊㄧㄢ', 'broom|ㄙㄠ ㄅ_ˇ', 'teapot|ㄔ_ˊ ㄏㄨˊ', 'tooth|ㄧ_ˊ ㄔˇ', 'shark|ㄕ_ ㄩˊ', 'zebra|ㄅㄢ ㄇ_ˇ'
+  ]],
+  ['ㄕ、ㄙ的分辨', 'ㄕ或ㄙ', [
+    'teacher|_ㄤˋ ㄎㄜˋ', 'kangaroo|ㄉㄞˋ _ㄨˇ', 'goat|_ㄢ ㄧㄤˊ', 'cricket|ㄒㄧ _ㄨㄞˋ', 'lion|_ ㄗ˙', 'sand|_ㄚ ㄗ˙', 'schoolbag|_ㄨ ㄅㄠ',
+    'math|_ㄨㄢˋ ㄕㄨˋ', 'umbrella|ㄩˇ _ㄢˇ', 'four|_ˋ ㄍㄜ˙', 'walking|_ㄢˋ ㄅㄨˋ', 'egret|ㄌㄨˋ _', 'treesquirrel|_ㄨㄥ ㄕㄨˇ', 'runner|_ㄞˋ ㄆㄠˇ',
+    'shark|_ㄚ ㄩˊ', 'brushing|_ㄨㄚ ㄧㄚˊ', 'ten|_ˊ ㄍㄜ˙', 'teacher|ㄌㄠˇ _', 'sleep|_ㄨㄟˋ ㄐㄧㄠˋ', 'mulberry|_ㄤ ㄧㄝˋ', 'broom|_ㄠˋ ㄅㄚˇ'
+  ]],
+  ['ㄔ、ㄘ的分辨', 'ㄔ或ㄘ', [
+    'truck|ㄏㄨㄛˋ _ㄜ', 'carriage|ㄇㄚˇ _ㄜ', 'drink|ㄏㄜ _ㄚˊ', 'tower|_ㄤˊ ㄈㄚˇ', 'fork|_ㄚ ㄗ˙', 'magnet|_ˊ ㄊㄧㄝˇ', 'score|_ㄥˊ ㄐㄧ',
+    'castle|_ㄥˊ ㄅㄠˇ', 'pool|ㄩㄥˇ _ˊ', 'fishbone|ㄩˊ _ˋ', 'hedgehog|_ˋ ㄨㄟˋ', 'track|_ㄠ _ㄤˇ', 'garden|_ㄞˋ ㄩㄢˊ', 'grass|ㄒㄧㄠˇ _ㄠˇ',
+    'eraser|ㄒㄧㄤˋ ㄆㄧˊ _ㄚ', 'giraffe|_ㄤˊ ㄐㄧㄥˇ ㄌㄨˋ', 'caterpillar|ㄇㄠˊ ㄇㄠˊ _ㄨㄥˊ', 'meal|_ ㄈㄢˋ', 'tooth|ㄧㄚˊ _ˇ', 'ladybug|ㄆㄧㄠˊ _ㄨㄥˊ', 'cicada|_ㄢˊ'
+  ]],
+  ['ㄢ、ㄞ、ㄤ的分辨', 'ㄢ、ㄞ或ㄤ', [
+    'plate|ㄆ_ˊ ㄗ˙', 'zebra|ㄅ_ ㄇㄚˇ', 'garden|ㄏㄨㄚ ㄩ_ˊ', 'swallow|ㄧ_ˋ ㄗ˙', 'eaves|ㄨ ㄧ_ˊ', 'fishingrod|ㄩˊ ㄍ_', 'necklace|ㄒㄧㄤˋ ㄌㄧ_ˋ',
+    'prince|ㄨ_ˊ ㄗˇ', 'cockroach|ㄓㄤ ㄌ_ˊ', 'mandarinducks|ㄩ_ ㄧㄤ', 'bed|ㄒㄧㄠˇ ㄔㄨ_ˊ', 'fishbowl|ㄩˊ ㄍ_', 'orchid|ㄌ_ˊ ㄏㄨㄚ', 'sun|ㄊ_ˋ ㄧㄤˊ',
+    'mountain|ㄕㄢ ㄧ_ˊ', 'milk|ㄋㄧㄡˊ ㄋ_ˇ', 'reader|ㄨ_ˋ ㄆㄛˊ', 'railing|ㄌㄢˊ ㄍ_', 'skewer|ㄨ_ˊ ㄗ˙', 'sailboat|ㄈ_ˊ ㄔㄨㄢˊ', 'seesaw|ㄑㄧㄠˋ ㄑㄧㄠˋ ㄅ_ˇ'
+  ]],
+  ['ㄥ、ㄣ的分辨', 'ㄥ或ㄣ', [
+    'goldfish|ㄐㄧ_ ㄩˊ', 'dolphin|ㄏㄞˇ ㄊㄨ_ˊ', 'music|ㄧ_ ㄈㄨˊ', 'worm|ㄑㄧㄡ ㄧ_ˇ', 'mosquito|ㄨ_ˊ ㄗ˙', 'deer|ㄒㄩ_ˊ ㄌㄨˋ', 'tire|ㄌㄨ_ˊ ㄊㄞ',
+    'panda|ㄇㄠ ㄒㄩ_ˊ', 'nightingale|ㄧㄝˋ ㄧ_', 'whale|ㄐㄧ_ ㄩˊ', 'parrot|ㄧ_ ㄨˇ', 'kite|ㄈㄥ ㄓ_', 'bell|ㄌㄧ_ˊ ㄉㄤ', 'eagle|ㄌㄠˇ ㄧ_',
+    'thermometer|ㄨ_ ㄉㄨˋ ㄐㄧˋ', 'dungbeetle|ㄈ_ˋ ㄐㄧㄣ ㄍㄨㄟ', 'skirt|ㄔㄤˊ ㄑㄩ_ˊ', 'cloud|ㄅㄞˊ ㄩ_ˊ', 'textbook|ㄎㄜˋ ㄅ_ˇ', 'trophy|ㄐㄧ_ ㄅㄞˊ', 'dinosaur|ㄎㄨㄥˇ ㄌㄨ_ˊ'
+  ]],
+  ['ㄧ、ㄩ的分辨', 'ㄧ或ㄩ', [
+    'car|ㄑ_ˋ ㄔㄜ', 'rhino|ㄒ_ ㄋㄧㄡˊ', 'squid|_ㄡˊ ㄩˊ', 'school|ㄒ_ㄝˊ ㄒㄧㄠˋ', 'crow|ㄨ _ㄚ', 'cat|ㄇㄠ ㄇ_', 'wolf|_ㄝˇ ㄌㄤˊ',
+    'sentence|ㄐ_ˋ ㄗ˙', 'peacock|ㄎㄨㄥˇ ㄑ_ㄝˋ', 'rain|ㄉㄚˋ _ˇ', 'raccoon|ㄨㄢˇ ㄒ_ㄥˊ', 'mandarinducks|_ㄢ ㄧㄤ', 'panda|ㄇㄠ ㄒ_ㄥˊ', 'cloud|_ㄣˊ ㄉㄨㄛˇ',
+    'student|ㄒ_ㄝˊ ㄕㄥ', 'circle|_ㄢˊ ㄑㄩㄢ', 'balloon|ㄑ_ˋ ㄑㄧㄡˊ', 'blocks|ㄐ_ ㄇㄨˋ', 'bride|ㄒ_ㄣ ㄋㄧㄤˊ', 'lotus|ㄌ_ㄢˊ ㄏㄨㄚ', 'shoe|ㄒ_ㄝˊ ㄗ˙'
+  ]],
+  ['ㄋ、ㄌ、ㄖ的分辨', 'ㄋ、ㄌ或ㄖ', [
+    'calendar|_ˋ ㄑㄧˋ', 'cow|_ㄨˇ ㄋㄧㄡˊ', 'braised|ㄌㄨˇ _ㄡˋ', 'snowman|ㄒㄩㄝˇ _ㄣˊ', 'cheese|ㄖㄨˇ _ㄨㄛˋ', 'soldier|ㄐㄩㄣ _ㄣˊ', 'moon|ㄩㄝˋ _ㄧㄤˋ',
+    'teacher|_ㄠˇ ㄕ', 'carrot|_ㄨㄛˊ ㄅㄛ˙', 'egret|_ㄨˋ ㄙ', 'dinosaur|ㄎㄨㄥˇ _ㄨㄥˊ', 'corridor|ㄗㄡˇ _ㄤˊ', 'streetlamp|_ㄨˋ ㄉㄥ', 'eagle|_ㄠˇ ㄧㄥ',
+    'yogurt|ㄧㄡ _ㄨㄛˋ ㄖㄨˇ', 'horn|_ㄚˇ ㄅㄚ˙', 'loach|_ㄧˊ ㄑㄧㄡ', 'girl|ㄍㄨ _ㄧㄤˊ', 'ostrich|ㄊㄨㄛˊ _ㄧㄠˇ', 'pumpkin|_ㄢˊ ㄍㄨㄚ', 'mouse|_ㄠˇ ㄕㄨˇ'
+  ]],
+  ['ㄨㄥ、ㄥ的分辨', 'ㄨㄥ或ㄥ', [
+    'rooster|ㄍ_ ㄐㄧ', 'clock|ㄕˊ ㄓ_', 'ladybug|ㄆㄧㄠˊ ㄔ_ˊ', 'gourd|ㄉ_ ㄍㄨㄚ', 'peacock|ㄎ_ˇ ㄑㄩㄝˋ', 'exercise|ㄩㄣˋ ㄉ_ˋ', 'lobster|ㄌ_ˊ ㄒㄧㄚ',
+    'bee|ㄇㄧˋ ㄈ_', 'castle|ㄔ_ˊ ㄅㄠˇ', 'eagle|ㄌㄠˇ ㄧ_', 'streetlamp|ㄌㄨˋ ㄉ_', 'wind|ㄍㄨㄚ ㄈ_', 'northwind|ㄅㄟˇ ㄈ_', 'film|ㄉㄧㄢˋ ㄧ_ˇ',
+    'hiking|ㄉ_ ㄕㄢ', 'kite|ㄈㄥ ㄓ_', 'dinosaur|ㄎㄨㄥˇ ㄌ_ˊ', 'kaleidoscope|ㄨㄢˋ ㄏㄨㄚ ㄊ_ˇ', 'factory|ㄍ_ ㄔㄤˇ', 'rainbow|ㄘㄞˇ ㄏ_ˊ', 'surfer|ㄔ_ ㄌㄤˋ'
+  ]]
+];
+
+for (const [index, [title, prompt, entries]] of exercises.entries()) {
+  const cells = entries.map((entry, cell) => {
+    const [picture, phonetics] = entry.split('|');
+    return `<li><span class="number">${cell + 1}</span><div class="picture">${drawing(picture)}</div><div class="phonetics">${phonetics.trim().split(' ').map(zhuyin).join('')}</div></li>`;
+  }).join('');
+  const compoundRime = /ㄨ[ㄛㄥ]/.test(prompt);
+  document.querySelector('#pages').insertAdjacentHTML('beforeend', `<section class="sheet exercise${compoundRime ? ' compound-rime' : ''}">
+    <header><h1>注音符號－${title}</h1><label>姓名：<span class="line"></span></label></header>
+    <p class="prompt">小朋友讀一讀，並且把${prompt}填入。</p>
+    <ol class="grid">${cells}</ol>
+    <footer>注音符號教學 <b>${index + 1}</b></footer>
+  </section>`);
+}
+</script>
+</html>

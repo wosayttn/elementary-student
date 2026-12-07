@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>古詩注音｜朗讀與背誦</title>
+<link rel="stylesheet" href="worksheet.css">
+<main id="pages"></main>
+<noscript>請啟用 JavaScript，以排版及列印。</noscript>
+<script src="worksheet.js"></script>
+<script src="illustrations.js"></script>
+<script>
+const poems = [
+  [2, '尋隱者不遇|ㄒㄩㄣˊ ㄧㄣˇ ㄓㄜˇ ㄅㄨˊ ㄩˋ', '賈島|ㄐㄧㄚˇ ㄉㄠˇ', 'hermit', [
+    '松下問童子，|ㄙㄨㄥ ㄒㄧㄚˋ ㄨㄣˋ ㄊㄨㄥˊ ㄗˇ', '言師採藥去。|ㄧㄢˊ ㄕ ㄘㄞˇ ㄧㄠˋ ㄑㄩˋ',
+    '只在此山中，|ㄓˇ ㄗㄞˋ ㄘˇ ㄕㄢ ㄓㄨㄥ', '雲深不知處。|ㄩㄣˊ ㄕㄣ ㄅㄨˋ ㄓ ㄔㄨˋ'
+  ]],
+  [3, '答人|ㄉㄚˊ ㄖㄣˊ', '太上隱者|ㄊㄞˋ ㄕㄤˋ ㄧㄣˇ ㄓㄜˇ', 'rest', [
+    '偶來松樹下，|ㄡˇ ㄌㄞˊ ㄙㄨㄥ ㄕㄨˋ ㄒㄧㄚˋ', '高枕石頭眠。|ㄍㄠ ㄓㄣˇ ㄕˊ ㄊㄡ˙ ㄇㄧㄢˊ',
+    '山中無曆日，|ㄕㄢ ㄓㄨㄥ ㄨˊ ㄌㄧˋ ㄖˋ', '寒盡不知年。|ㄏㄢˊ ㄐㄧㄣˋ ㄅㄨˋ ㄓ ㄋㄧㄢˊ'
+  ]],
+  [4, '秋夜寄邱員外|ㄑㄧㄡ ㄧㄝˋ ㄐㄧˋ ㄑㄧㄡ ㄩㄢˊ ㄨㄞˋ', '韋應物|ㄨㄟˊ ㄧㄥˋ ㄨˋ', 'autumn', [
+    '懷君屬秋夜，|ㄏㄨㄞˊ ㄐㄩㄣ ㄓㄨˇ ㄑㄧㄡ ㄧㄝˋ', '散步詠涼天。|ㄙㄢˋ ㄅㄨˋ ㄩㄥˇ ㄌㄧㄤˊ ㄊㄧㄢ',
+    '空山松子落，|ㄎㄨㄥ ㄕㄢ ㄙㄨㄥ ㄗˇ ㄌㄨㄛˋ', '幽人應未眠。|ㄧㄡ ㄖㄣˊ ㄧㄥ ㄨㄟˋ ㄇㄧㄢˊ'
+  ]],
+  [5, '終南望餘雪|ㄓㄨㄥ ㄋㄢˊ ㄨㄤˋ ㄩˊ ㄒㄩㄝˇ', '祖詠|ㄗㄨˇ ㄩㄥˇ', 'snowpeaks', [
+    '終南陰嶺秀，|ㄓㄨㄥ ㄋㄢˊ ㄧㄣ ㄌㄧㄥˇ ㄒㄧㄡˋ', '積雪浮雲端。|ㄐㄧ ㄒㄩㄝˇ ㄈㄨˊ ㄩㄣˊ ㄉㄨㄢ',
+    '林表明霽色，|ㄌㄧㄣˊ ㄅㄧㄠˇ ㄇㄧㄥˊ ㄐㄧˋ ㄙㄜˋ', '城中增暮寒。|ㄔㄥˊ ㄓㄨㄥ ㄗㄥ ㄇㄨˋ ㄏㄢˊ'
+  ]],
+  [6, '江雪|ㄐㄧㄤ ㄒㄩㄝˇ', '柳宗元|ㄌㄧㄡˇ ㄗㄨㄥ ㄩㄢˊ', 'fisher', [
+    '千山鳥飛絕，|ㄑㄧㄢ ㄕㄢ ㄋㄧㄠˇ ㄈㄟ ㄐㄩㄝˊ', '萬徑人蹤滅。|ㄨㄢˋ ㄐㄧㄥˋ ㄖㄣˊ ㄗㄨㄥ ㄇㄧㄝˋ',
+    '孤舟簑笠翁，|ㄍㄨ ㄓㄡ ㄙㄨㄛ ㄌㄧˋ ㄨㄥ', '獨釣寒江雪。|ㄉㄨˊ ㄉㄧㄠˋ ㄏㄢˊ ㄐㄧㄤ ㄒㄩㄝˇ'
+  ]],
+  [7, '登樂遊原|ㄉㄥ ㄌㄜˋ ㄧㄡˊ ㄩㄢˊ', '李商隱|ㄌㄧˇ ㄕㄤ ㄧㄣˇ', 'sunset', [
+    '向晚意不適，|ㄒㄧㄤˋ ㄨㄢˇ ㄧˋ ㄅㄨˊ ㄕˋ', '驅車登古原。|ㄑㄩ ㄔㄜ ㄉㄥ ㄍㄨˇ ㄩㄢˊ',
+    '夕陽無限好，|ㄒㄧˋ ㄧㄤˊ ㄨˊ ㄒㄧㄢˋ ㄏㄠˇ', '只是近黃昏。|ㄓˇ ㄕˋ ㄐㄧㄣˋ ㄏㄨㄤˊ ㄏㄨㄣ'
+  ]],
+  [8, '渡漢江|ㄉㄨˋ ㄏㄢˋ ㄐㄧㄤ', '李頻|ㄌㄧˇ ㄆㄧㄣˊ', 'crossing', [
+    '嶺外音書絕，|ㄌㄧㄥˇ ㄨㄞˋ ㄧㄣ ㄕㄨ ㄐㄩㄝˊ', '經冬復歷春。|ㄐㄧㄥ ㄉㄨㄥ ㄈㄨˋ ㄌㄧˋ ㄔㄨㄣ',
+    '近鄉情更怯，|ㄐㄧㄣˋ ㄒㄧㄤ ㄑㄧㄥˊ ㄍㄥˋ ㄑㄩㄝˋ', '不敢問來人。|ㄅㄨˋ ㄍㄢˇ ㄨㄣˋ ㄌㄞˊ ㄖㄣˊ'
+  ]],
+  [9, '夜宿山寺|ㄧㄝˋ ㄙㄨˋ ㄕㄢ ㄙˋ', '李白|ㄌㄧˇ ㄅㄞˊ', 'templenight', [
+    '危樓高百尺，|ㄨㄟˊ ㄌㄡˊ ㄍㄠ ㄅㄞˇ ㄔˇ', '手可摘星辰。|ㄕㄡˇ ㄎㄜˇ ㄓㄞ ㄒㄧㄥ ㄔㄣˊ',
+    '不敢高聲語，|ㄅㄨˋ ㄍㄢˇ ㄍㄠ ㄕㄥ ㄩˇ', '恐驚天上人。|ㄎㄨㄥˇ ㄐㄧㄥ ㄊㄧㄢ ㄕㄤˋ ㄖㄣˊ'
+  ]],
+  [10, '獨坐敬亭山|ㄉㄨˊ ㄗㄨㄛˋ ㄐㄧㄥˋ ㄊㄧㄥˊ ㄕㄢ', '李白|ㄌㄧˇ ㄅㄞˊ', 'solitude', [
+    '眾鳥高飛盡，|ㄓㄨㄥˋ ㄋㄧㄠˇ ㄍㄠ ㄈㄟ ㄐㄧㄣˋ', '孤雲獨去閒。|ㄍㄨ ㄩㄣˊ ㄉㄨˊ ㄑㄩˋ ㄒㄧㄢˊ',
+    '相看兩不厭，|ㄒㄧㄤ ㄎㄢˋ ㄌㄧㄤˇ ㄅㄨˊ ㄧㄢˋ', '只有敬亭山。|ㄓˇ ㄧㄡˇ ㄐㄧㄥˋ ㄊㄧㄥˊ ㄕㄢ'
+  ]],
+  [11, '憫農詩|ㄇㄧㄣˇ ㄋㄨㄥˊ ㄕ', '李紳|ㄌㄧˇ ㄕㄣ', 'farmer', [
+    '鋤禾日當午，|ㄔㄨˊ ㄏㄜˊ ㄖˋ ㄉㄤ ㄨˇ', '汗滴禾下土。|ㄏㄢˋ ㄉㄧ ㄏㄜˊ ㄒㄧㄚˋ ㄊㄨˇ',
+    '誰知盤中飧，|ㄕㄟˊ ㄓ ㄆㄢˊ ㄓㄨㄥ ㄙㄨㄣ', '粒粒皆辛苦。|ㄌㄧˋ ㄌㄧˋ ㄐㄧㄝ ㄒㄧㄣ ㄎㄨˇ'
+  ]],
+  [12, '小松|ㄒㄧㄠˇ ㄙㄨㄥ', '王建|ㄨㄤˊ ㄐㄧㄢˋ', 'smallpine', [
+    '小松初數尺，|ㄒㄧㄠˇ ㄙㄨㄥ ㄔㄨ ㄕㄨˋ ㄔˇ', '未有直生枝。|ㄨㄟˋ ㄧㄡˇ ㄓˊ ㄕㄥ ㄓ',
+    '閒即旁邊立，|ㄒㄧㄢˊ ㄐㄧˊ ㄆㄤˊ ㄅㄧㄢ ㄌㄧˋ', '看多長卻遲。|ㄎㄢˋ ㄉㄨㄛ ㄓㄤˇ ㄑㄩㄝˋ ㄔˊ'
+  ]],
+  [13, '夜思|ㄧㄝˋ ㄙ', '李白|ㄌㄧˇ ㄅㄞˊ', 'moonvillage', [
+    '床前明月光，|ㄔㄨㄤˊ ㄑㄧㄢˊ ㄇㄧㄥˊ ㄩㄝˋ ㄍㄨㄤ', '疑是地上霜。|ㄧˊ ㄕˋ ㄉㄧˋ ㄕㄤˋ ㄕㄨㄤ',
+    '舉頭望明月，|ㄐㄩˇ ㄊㄡˊ ㄨㄤˋ ㄇㄧㄥˊ ㄩㄝˋ', '低頭思故鄉。|ㄉㄧ ㄊㄡˊ ㄙ ㄍㄨˋ ㄒㄧㄤ'
+  ]],
+  [15, '春晴|ㄔㄨㄣ ㄑㄧㄥˊ', '王駕|ㄨㄤˊ ㄐㄧㄚˋ', 'springsun', [
+    '雨前初見花間蕊，|ㄩˇ ㄑㄧㄢˊ ㄔㄨ ㄐㄧㄢˋ ㄏㄨㄚ ㄐㄧㄢ ㄖㄨㄟˇ', '雨後全無葉底花。|ㄩˇ ㄏㄡˋ ㄑㄩㄢˊ ㄨˊ ㄧㄝˋ ㄉㄧˇ ㄏㄨㄚ',
+    '風蝶紛紛過牆去，|ㄈㄥ ㄉㄧㄝˊ ㄈㄣ ㄈㄣ ㄍㄨㄛˋ ㄑㄧㄤˊ ㄑㄩˋ', '卻疑春色在鄰家。|ㄑㄩㄝˋ ㄧˊ ㄔㄨㄣ ㄙㄜˋ ㄗㄞˋ ㄌㄧㄣˊ ㄐㄧㄚ'
+  ]],
+  [16, '九月九日憶山東兄弟|ㄐㄧㄡˇ ㄩㄝˋ ㄐㄧㄡˇ ㄖˋ ㄧˋ ㄕㄢ ㄉㄨㄥ ㄒㄩㄥ ㄉㄧˋ', '王維|ㄨㄤˊ ㄨㄟˊ', 'brothers', [
+    '獨在異鄉為異客，|ㄉㄨˊ ㄗㄞˋ ㄧˋ ㄒㄧㄤ ㄨㄟˊ ㄧˋ ㄎㄜˋ', '每逢佳節倍思親。|ㄇㄟˇ ㄈㄥˊ ㄐㄧㄚ ㄐㄧㄝˊ ㄅㄟˋ ㄙ ㄑㄧㄣ',
+    '遙知兄弟登高處，|ㄧㄠˊ ㄓ ㄒㄩㄥ ㄉㄧˋ ㄉㄥ ㄍㄠ ㄔㄨˋ', '遍插茱萸少一人。|ㄅㄧㄢˋ ㄔㄚ ㄓㄨ ㄩˊ ㄕㄠˇ ㄧˋ ㄖㄣˊ'
+  ]],
+  [19, '清明|ㄑㄧㄥ ㄇㄧㄥˊ', '杜牧|ㄉㄨˋ ㄇㄨˋ', 'rainroad', [
+    '清明時節雨紛紛，|ㄑㄧㄥ ㄇㄧㄥˊ ㄕˊ ㄐㄧㄝˊ ㄩˇ ㄈㄣ ㄈㄣ', '路上行人欲斷魂。|ㄌㄨˋ ㄕㄤˋ ㄒㄧㄥˊ ㄖㄣˊ ㄩˋ ㄉㄨㄢˋ ㄏㄨㄣˊ',
+    '借問酒家何處有，|ㄐㄧㄝˋ ㄨㄣˋ ㄐㄧㄡˇ ㄐㄧㄚ ㄏㄜˊ ㄔㄨˋ ㄧㄡˇ', '牧童遙指杏花村。|ㄇㄨˋ ㄊㄨㄥˊ ㄧㄠˊ ㄓˇ ㄒㄧㄥˋ ㄏㄨㄚ ㄘㄨㄣ'
+  ]],
+  [21, '涼州詞|ㄌㄧㄤˊ ㄓㄡ ㄘˊ', '王翰|ㄨㄤˊ ㄏㄢˋ', 'winecup', [
+    '葡萄美酒夜光杯，|ㄆㄨˊ ㄊㄠˊ ㄇㄟˇ ㄐㄧㄡˇ ㄧㄝˋ ㄍㄨㄤ ㄅㄟ', '欲飲琵琶馬上催。|ㄩˋ ㄧㄣˇ ㄆㄧˊ ㄆㄚ˙ ㄇㄚˇ ㄕㄤˋ ㄘㄨㄟ',
+    '醉臥沙場君莫笑，|ㄗㄨㄟˋ ㄨㄛˋ ㄕㄚ ㄔㄤˊ ㄐㄩㄣ ㄇㄛˋ ㄒㄧㄠˋ', '古來征戰幾人回？|ㄍㄨˇ ㄌㄞˊ ㄓㄥ ㄓㄢˋ ㄐㄧˇ ㄖㄣˊ ㄏㄨㄟˊ'
+  ]]
+];
+
+function annotated(value) {
+  const [text, phonetics] = value.split('|');
+  const readings = phonetics.split(' ');
+  let index = 0;
+  const html = Array.from(text, glyph => /\p{Script=Han}/u.test(glyph)
+    ? `<span class="annotated"><span class="han">${glyph}</span>${zhuyin(readings[index++])}</span>`
+    : `<span class="punctuation">${glyph}</span>`).join('');
+  if (index !== readings.length) throw new Error(value);
+  return html;
+}
+
+const writeLine = (size = '') => `<span class="line ${size}"></span>`;
+const grades = `${writeLine('short')}${annotated('年|ㄋㄧㄢˊ')}${writeLine('short')}${annotated('班|ㄅㄢ')}`;
+const seat = `${annotated('座號：|ㄗㄨㄛˋ ㄏㄠˋ')}${writeLine('short')}`;
+const nameField = `${annotated('姓名：|ㄒㄧㄥˋ ㄇㄧㄥˊ')}${writeLine()}`;
+
+for (const [index, [page, title, author, picture, verses]] of poems.entries()) {
+  const printedPage = 15 + index;
+  const check = page === 16 || page === 19;
+  const recipient = page >= 7 && page <= 12;
+  const format = page < 15 ? '五言絕句|ㄨˇ ㄧㄢˊ ㄐㄩㄝˊ ㄐㄩˋ' : '七言絕句|ㄑㄧ ㄧㄢˊ ㄐㄩㄝˊ ㄐㄩˋ';
+  const recite = annotated(check ? '我會唸這首詩了，|ㄨㄛˇ ㄏㄨㄟˋ ㄋㄧㄢˋ ㄓㄜˋ ㄕㄡˇ ㄕ ㄌㄜ˙' : '我會背這首詩了，|ㄨㄛˇ ㄏㄨㄟˋ ㄅㄟˋ ㄓㄜˋ ㄕㄡˇ ㄕ ㄌㄜ˙');
+  const listen = recipient ? `${annotated('也背給|ㄧㄝˇ ㄅㄟˋ ㄍㄟˇ')}${writeLine('short')}${annotated('聽。|ㄊㄧㄥ')}`
+    : annotated('請爸媽聽聽看。|ㄑㄧㄥˇ ㄅㄚˋ ㄇㄚ ㄊㄧㄥ ㄊㄧㄥ ㄎㄢˋ');
+  const signature = check ? '父母查核：|ㄈㄨˋ ㄇㄨˇ ㄔㄚˊ ㄏㄜˊ' : '家長簽名：|ㄐㄧㄚ ㄓㄤˇ ㄑㄧㄢ ㄇㄧㄥˊ';
+  document.querySelector('#pages').insertAdjacentHTML('beforeend', `<article class="sheet poem" id="page-${printedPage}">
+    <header class="student"><span>${check ? '（　）年（　）班' : grades}</span><span>${check ? '座號：（　）' : seat}</span><span>${page === 16 ? '姓名：【　　　　　】' : nameField}</span></header>
+    <div class="poem-heading"><h1>${annotated(title)}</h1><p>${annotated(format)} <span>${annotated(author)}</span></p></div>
+    <div class="verses">${verses.map(verse => `<p>${annotated(verse)}</p>`).join('')}</div>
+    <div class="poem-art">${scene(picture)}</div>
+    <footer><div class="signature"><span>${recite}${listen}</span><span>${annotated(signature)}${writeLine()}${check ? '。' : ''}</span></div><b>${printedPage}</b></footer>
+  </article>`);
+}
+</script>
+</html>
