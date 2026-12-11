@@ -3523,14 +3523,54 @@
       return overflow;
     }
 
-    // 老師頭像：疊加在黑板右下角（teacher.png，與 index.html 同目錄）。
-    // 以 canvas 繪製，預覽、全螢幕、下載 PNG 都會包含老師頭像。
+    // 老師動畫：疊加在黑板右下角（teacher.mp4，與 index.html 同目錄），
+    // 以 canvas 繪製，預覽、全螢幕、下載 PNG 都會包含老師。
+    // 影片是純藍底，以 JS 即時去背（與去背 PNG 相同的演算法），不依賴
+    // 影片透明通道；影片未備妥或播放失敗時，退回靜態 teacher.png。
     // 注意：須以同源方式開啟本頁（例如 GitHub Pages），file:// 開啟會因
     // canvas 汙染導致下載 PNG 失敗。
     const teacherImg = new Image();
     teacherImg.src = 'teacher.png';
     teacherImg.onload = () => { if (typeof renderAll === 'function') renderAll(); };
     teacherImg.onerror = () => { /* 無頭像圖檔時安靜略過，不影響黑板 */ };
+
+    const teacherVideo = document.createElement('video');
+    teacherVideo.src = 'teacher.mp4';
+    teacherVideo.loop = true;
+    teacherVideo.muted = true;
+    teacherVideo.playsInline = true;
+    teacherVideo.preload = 'auto';
+    let teacherVideoReady = false;
+    teacherVideo.addEventListener('loadeddata', () => {
+      teacherVideoReady = true;
+      teacherVideo.play().catch(() => { /* 自動播放被擋時維持靜態圖 */ });
+      if (typeof renderAll === 'function') renderAll();
+    });
+    teacherVideo.addEventListener('error', () => { teacherVideoReady = false; });
+
+    // 影片去背用離屏畫布（300x300，去背後再畫到黑板上）
+    const teacherKeyCanvas = document.createElement('canvas');
+    teacherKeyCanvas.width = 300;
+    teacherKeyCanvas.height = 300;
+    const teacherKeyCtx = teacherKeyCanvas.getContext('2d');
+
+    // 把目前影片影格去背（藍底轉透明），回傳已去背的畫布；未備妥回傳 null
+    function getKeyedTeacherFrame() {
+      if (!teacherVideoReady || teacherVideo.videoWidth === 0 || teacherVideo.readyState < 2) return null;
+      teacherKeyCtx.drawImage(teacherVideo, 0, 0, 300, 300);
+      const img = teacherKeyCtx.getImageData(0, 0, 300, 300);
+      const d = img.data;
+      for (let i = 0; i < d.length; i += 4) {
+        const r = d[i], g = d[i + 1], b = d[i + 2];
+        const dist = Math.sqrt(r * r + g * g + (b - 255) * (b - 255));
+        let a = (dist - 40) / 70;
+        a = a < 0 ? 0 : a > 1 ? 1 : a;
+        if (a > 0 && a < 1 && b > Math.max(r, g) + 30) d[i + 2] = Math.max(r, g) + 30;
+        d[i + 3] = a * 255;
+      }
+      teacherKeyCtx.putImageData(img, 0, 0);
+      return teacherKeyCanvas;
+    }
 
     function renderCanvas(targetCanvas) {
       const ctx = targetCanvas.getContext('2d');
@@ -3548,8 +3588,11 @@
         overflow = renderHorizontalBoard(ctx, theme, parsedTitle, parsedLines);
       }
 
-      // 老師頭像疊加在黑板右下角
-      if (teacherImg.complete && teacherImg.naturalWidth > 0) {
+      // 老師疊加在黑板右下角：動畫影格優先，靜態圖備援
+      const keyed = getKeyedTeacherFrame();
+      if (keyed) {
+        ctx.drawImage(keyed, targetCanvas.width - 280 - 28, targetCanvas.height - 280 - 20, 280, 280);
+      } else if (teacherImg.complete && teacherImg.naturalWidth > 0) {
         const tw = 280;
         const th = teacherImg.naturalHeight * (tw / teacherImg.naturalWidth);
         ctx.drawImage(teacherImg, targetCanvas.width - tw - 28, targetCanvas.height - th - 20, tw, th);
@@ -3608,6 +3651,19 @@
       syncControlStyles();
       saveState();
     }
+
+    // 老師動畫迴圈：影片播放時約每 100ms 重繪一次黑板（約 10fps），
+    // 讓老師在預覽、全螢幕都動起來；分頁隱藏時瀏覽器會自動暫停。
+    let teacherAnimLast = 0;
+    function teacherAnimTick(ts) {
+      requestAnimationFrame(teacherAnimTick);
+      if (!teacherVideoReady || teacherVideo.paused) return;
+      if (ts - teacherAnimLast < 100) return;
+      teacherAnimLast = ts;
+      renderCanvas(mainCanvas);
+      if (!fsOverlay.classList.contains('hidden')) renderCanvas(fsCanvas);
+    }
+    requestAnimationFrame(teacherAnimTick);
 
     function syncControlStyles() {
       setToggleStyle('btnLayoutVertical', state.layout === 'vertical');
