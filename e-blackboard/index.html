@@ -3523,6 +3523,15 @@
       return overflow;
     }
 
+    // 老師頭像：疊加在黑板右下角（teacher.png，與 index.html 同目錄）。
+    // 以 canvas 繪製，預覽、全螢幕、下載 PNG 都會包含老師頭像。
+    // 注意：須以同源方式開啟本頁（例如 GitHub Pages），file:// 開啟會因
+    // canvas 汙染導致下載 PNG 失敗。
+    const teacherImg = new Image();
+    teacherImg.src = 'teacher.png';
+    teacherImg.onload = () => { if (typeof renderAll === 'function') renderAll(); };
+    teacherImg.onerror = () => { /* 無頭像圖檔時安靜略過，不影響黑板 */ };
+
     function renderCanvas(targetCanvas) {
       const ctx = targetCanvas.getContext('2d');
       const theme = THEMES[state.theme] || THEMES['classic-green'];
@@ -3538,6 +3547,14 @@
       } else {
         overflow = renderHorizontalBoard(ctx, theme, parsedTitle, parsedLines);
       }
+
+      // 老師頭像疊加在黑板右下角
+      if (teacherImg.complete && teacherImg.naturalWidth > 0) {
+        const tw = 280;
+        const th = teacherImg.naturalHeight * (tw / teacherImg.naturalWidth);
+        ctx.drawImage(teacherImg, targetCanvas.width - tw - 28, targetCanvas.height - th - 20, tw, th);
+      }
+
       return { overflow, parsedTitle, parsedLines };
     }
 
